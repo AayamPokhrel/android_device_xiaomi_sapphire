@@ -1,0 +1,10 @@
+cc_library_shared {
+    name: "libshim",
+    srcs: ["libshim.cpp"],
+    shared_libs: [
+        "libui",
+        "libutils",
+    ],
+    compile_multilib: "both",
+    vendor: true,
+}
