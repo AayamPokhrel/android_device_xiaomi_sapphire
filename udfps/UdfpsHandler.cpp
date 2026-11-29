@@ -61,12 +61,11 @@ static bool readBool(int fd) {
     return c != '0';
 }
 
-static disp_event_resp* parseDispEvent(int fd) {
-    char event_data[1024] = {0};
+static disp_event_resp* parseDispEvent(int fd, char* event_data, size_t max_size) {
     ssize_t size;
 
-    memset(event_data, 0x0, sizeof(event_data));
-    size = read(fd, event_data, sizeof(event_data));
+    memset(event_data, 0x0, max_size);
+    size = read(fd, event_data, max_size);
     if (size < 0) {
         LOG(ERROR) << "read fod event failed";
         return nullptr;
@@ -78,7 +77,7 @@ static disp_event_resp* parseDispEvent(int fd) {
         return nullptr;
     }
 
-    return (struct disp_event_resp*)&event_data[0];
+    return reinterpret_cast<struct disp_event_resp*>(event_data);
 }
 
 }  // anonymous namespace
@@ -149,6 +148,8 @@ class XiaomiSm6225UdfpsHander : public UdfpsHandler {
                     .revents = 0,
             };
 
+            alignas(struct disp_event_resp) char event_data[1024] = {0};
+
             while (true) {
                 int rc = poll(&dispEventPoll, 1, -1);
                 if (rc < 0) {
@@ -156,7 +157,8 @@ class XiaomiSm6225UdfpsHander : public UdfpsHandler {
                     continue;
                 }
 
-                struct disp_event_resp* response = parseDispEvent(fd);
+                struct disp_event_resp* response =
+                        parseDispEvent(fd, event_data, sizeof(event_data));
                 if (response == nullptr) {
                     continue;
                 }
