@@ -1,5 +1,6 @@
 allow init system_server:binder call;
 # Displayfeature
+type vendor_hal_displayfeature_xiaomi_default, domain;
 allow system_server vendor_hal_displayfeature_xiaomi_default:binder { call transfer };
 
 # OEM Fastcharge

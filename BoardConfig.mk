@@ -267,6 +267,7 @@ include device/qcom/sepolicy_vndr/SEPolicy.mk
 include device/clover/sepolicy/libion/sepolicy.mk
 include device/clover/sepolicy/common/sepolicy.mk
 include device/clover/sepolicy/libperfmgr/sepolicy.mk
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SELINUX_IGNORE_NEVERALLOWS := true
