@@ -135,6 +135,59 @@ TARGET_KERNEL_VERSION := 5.15
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sapphire
 TARGET_KERNEL_CONFIG := vendor/sapphire_defconfig
 TARGET_KERNEL_CLANG_VERSION := r596125
+TARGET_KERNEL_ADDITIONAL_FLAGS := \
+    BOARD_PLATFORM=bengal \
+    KCFLAGS="-D__ANDROID_COMMON_KERNEL__ -Wno-error=strict-prototypes -Wno-error=implicit-int -Wno-error=enum-conversion -Wno-error=implicit-enum-enum-cast -Wno-error=shift-count-overflow -Wno-error=constant-conversion -Wno-error=uninitialized"
+
+# Kernel - external modules (kernel/xiaomi/sapphire-modules)
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sapphire-modules
+TARGET_KERNEL_EXT_MODULES := \
+    qcom/opensource/mmrm-driver \
+    qcom/opensource/securemsm-kernel \
+    qcom/opensource/video-driver \
+    qcom/opensource/graphics-kernel \
+    xiaomi/opensource/miev \
+    qcom/opensource/display-drivers \
+    qcom/opensource/camera-kernel \
+    qcom/opensource/audio-kernel \
+    qcom/opensource/dataipa/drivers/platform/msm \
+    qcom/opensource/datarmnet/core \
+    qcom/opensource/datarmnet-ext/wlan \
+    qcom/opensource/wlan/platform \
+    qcom/opensource/bt-kernel \
+    qcom/opensource/wlan/qcacld-3.0 \
+    xiaomi/opensource/battery_auth \
+    xiaomi/opensource/binder_prio \
+    xiaomi/opensource/bootinfo \
+    xiaomi/opensource/bq25960 \
+    xiaomi/opensource/cp_qc30 \
+    xiaomi/opensource/lct_tp \
+    xiaomi/opensource/xiaomi_touch \
+    xiaomi/opensource/focaltech \
+    xiaomi/opensource/mi_memory \
+    xiaomi/opensource/mi_wmark \
+    xiaomi/opensource/millet \
+    xiaomi/opensource/nxp-nci \
+    xiaomi/opensource/pd_policy_manager \
+    xiaomi/opensource/perf_helper \
+    xiaomi/opensource/sc8541 \
+    xiaomi/opensource/st21nfc \
+    xiaomi/opensource/swinfo \
+    xiaomi/opensource/xiaomi_fp \
+    xiaomi/opensource/xm_smart_chg
+
+TARGET_MODULE_ALIASES := wlan.ko:qca_cld3_wlan.ko
+
+# Kernel - module lists
+SYSTEM_KERNEL_MODULES := $(strip $(shell cat $(DEVICE_PATH)/modules/system_dlkm/modules.load))
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(SYSTEM_KERNEL_MODULES)
+BOARD_SYSTEM_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules/system_dlkm/modules.blocklist
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/vendor_dlkm/modules.load))
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules/vendor_dlkm/modules.blocklist
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/vendor_ramdisk/modules.load))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules/vendor_ramdisk/modules.blocklist
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/vendor_ramdisk/modules.load.recovery))
+BOOT_KERNEL_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
 
 # Lineage Health
 TARGET_HEALTH_CHARGING_CONTROL_CHARGING_PATH := /sys/class/qcom-battery/input_suspend
