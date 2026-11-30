@@ -105,6 +105,13 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libshim.so'),
     'vendor/lib64/libc++_shared_vf.so': blob_fixup()
         .fix_soname(),
+    'vendor/lib64/libTrueSight.so': blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_allocate')
+        .clear_symbol_version('AHardwareBuffer_describe')
+        .clear_symbol_version('AHardwareBuffer_lock')
+        .clear_symbol_version('AHardwareBuffer_lockPlanes')
+        .clear_symbol_version('AHardwareBuffer_release')
+        .clear_symbol_version('AHardwareBuffer_unlock'),
     (
         'system_ext/lib/vendor.qti.hardware.qccsyshal@1.2-halimpl.so',
         'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so',
