@@ -103,6 +103,8 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/bin/vendor.dpmd',
     ): blob_fixup()
         .add_needed('libshim.so'),
+    'vendor/lib64/libc++_shared_vf.so': blob_fixup()
+        .fix_soname(),
     (
         'system_ext/lib/vendor.qti.hardware.qccsyshal@1.2-halimpl.so',
         'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so',
