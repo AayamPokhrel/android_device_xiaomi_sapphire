@@ -103,6 +103,11 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/bin/vendor.dpmd',
     ): blob_fixup()
         .add_needed('libshim.so'),
+    (
+        'system_ext/lib/vendor.qti.hardware.qccsyshal@1.2-halimpl.so',
+        'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so',
+    ): blob_fixup()
+        .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
     'vendor/bin/STFlashTool': blob_fixup()
         .add_needed('libbase_shim.so'),
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
