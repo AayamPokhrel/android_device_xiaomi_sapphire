@@ -103,6 +103,8 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/bin/vendor.dpmd',
     ): blob_fixup()
         .add_needed('libshim.so'),
+    'vendor/bin/STFlashTool': blob_fixup()
+        .add_needed('libbase_shim.so'),
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
         .add_needed('libhidlbase_shim.so'),
     'vendor/etc/seccomp_policy/c2audio.vendor.ext-arm64.policy': blob_fixup()
