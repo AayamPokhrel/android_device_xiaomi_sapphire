@@ -87,9 +87,12 @@ SOONG_CONFIG_qcomDisplayVars += target_panel_dimension_multiplier
 SOONG_CONFIG_qcomDisplayVars_target_panel_dimension_multiplier := 10
 TARGET_SCREEN_DENSITY := 437
 
-# DTB/DTBO
+# DTB/DTBO (built from source via kernel/xiaomi/sapphire-devicetrees)
+BOARD_USES_DT := true
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_KERNEL_SEPARATED_DTBO := true
+BOARD_CUSTOM_DTBIMG_MK := $(DEVICE_PATH)/dtbs.mk
+BOARD_CUSTOM_DTBOIMG_MK := $(DEVICE_PATH)/dtbs.mk
 
 # Filesystem
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/configs/config.fs
