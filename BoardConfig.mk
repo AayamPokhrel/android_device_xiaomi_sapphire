@@ -143,6 +143,10 @@ ifeq ($(SAPPHIRE_USE_REFERENCE_PREBUILT_KERNEL),true)
 TARGET_PREBUILT_KERNEL := $(SAPPHIRE_PREBUILT_KERNEL_DIR)/kernel
 TARGET_PREBUILT_KERNEL_HEADERS := $(SAPPHIRE_PREBUILT_KERNEL_DIR)/kernel-headers.tar.gz
 TARGET_FORCE_PREBUILT_KERNEL := true
+# Keep DTB/DTBO on the matching prebuilt path too. The custom DT rules only
+# run when the kernel itself is built from source.
+BOARD_PREBUILT_DTBIMAGE_DIR := $(SAPPHIRE_PREBUILT_KERNEL_DIR)/dtbs
+BOARD_PREBUILT_DTBOIMAGE := $(SAPPHIRE_PREBUILT_KERNEL_DIR)/dtbs/dtbo.img
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sapphire
 TARGET_KERNEL_CONFIG := vendor/sapphire_defconfig
 TARGET_KERNEL_EXT_MODULE_ROOT :=
