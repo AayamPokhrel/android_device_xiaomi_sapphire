@@ -213,6 +213,10 @@ on boot && property:persist.vendor.usb.controller.default=*
 on property:vendor.usb.controller=*
     setprop sys.usb.controller ${vendor.usb.controller}
 
+# Older userdebug builds could persist this unsupported USB composition.
+on property:ro.build.type=userdebug && property:sys.usb.config=none,adb
+    setprop sys.usb.config adb
+
 on charger
     start vendor.power_off_alarm
     setprop vendor.usb.controller 4e00000.dwc3

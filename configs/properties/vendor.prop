@@ -269,7 +269,6 @@ persist.traced.enable=0
 persist.sample.eyetracking.log=0
 debug.atrace.tags.enableflags=0
 debugtool.anrhistory=0
-ro.debuggable=1
 profiler.debugmonitor=false
 profiler.launch=false
 profiler.hung.dumpdobugreport=false
@@ -388,7 +387,6 @@ ro.vendor.sensors.xiaomi.udfps=true
 
 # USB
 ro.usb.uvc.enabled=true
-persist.sys.usb.config=none
 sys.usb.mtp.batchcancel=1
 vendor.usb.diag.func.name=ffs
 vendor.usb.dpl.inst.name=dpl

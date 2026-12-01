@@ -643,6 +643,8 @@ PRODUCT_PACKAGES += \
 
 ifneq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_VENDOR_PROPERTIES += \
+    ro.debuggable=1 \
+    persist.sys.usb.config=adb \
     persist.vendor.usb.config=mtp,adb
 endif
 
