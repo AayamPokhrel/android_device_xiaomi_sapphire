@@ -31,6 +31,8 @@
 /dev/lirc[0-9]+ u:object_r:lirc_device:s0
 /vendor/bin/hw/android\.hardware\.ir-service\.xiaomi u:object_r:hal_ir_default_exec:s0
 
+# KeyMint and Qualcomm secure buffer heaps
+/vendor/bin/hw/android\.hardware\.security\.keymint-service-qti u:object_r:vendor_hal_keymint_qti_exec:s0
 /dev/dma_heap/qcom,qseecom    u:object_r:vendor_dmabuf_qseecom_heap_device:s0
 /dev/dma_heap/qcom,qseecom-ta u:object_r:vendor_dmabuf_qseecom_ta_heap_device:s0
 
