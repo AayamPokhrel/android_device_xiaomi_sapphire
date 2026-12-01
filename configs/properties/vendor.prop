@@ -231,7 +231,8 @@ vendor.display.disable_excl_rect_partial_fb=1
 vendor.display.disable_hw_recovery_dump=1
 vendor.display.disable_idle_time_hdr=1
 vendor.display.disable_idle_time_video=1
-vendor.display.disable_layer_stitch=0
+# Stock init.qti.display_boot.sh disables layer stitching on Khaje.
+vendor.display.disable_layer_stitch=1
 vendor.display.disable_rotator_ubwc=1
 vendor.display.disable_scaler=0
 vendor.display.disable_sdr_dimming=0
