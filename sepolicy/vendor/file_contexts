@@ -48,3 +48,4 @@
 /sys/devices/platform/soc/soc:qcom,dsi-display-primary/mi_display/disp-DSI-0/dynamic_fps                                        u:object_r:vendor_sysfs_graphics:s0
 
 /(vendor|system/vendor)/bin/system_dlkm_modprobe\.sh   u:object_r:vendor_modinstall-sh_exec:s0
+/(vendor|system/vendor)/bin/batterysecret               u:object_r:batterysecret_exec:s0
