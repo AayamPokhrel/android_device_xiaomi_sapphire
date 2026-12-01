@@ -91,7 +91,10 @@ void vendor_load_properties() {
     }
 
     // Set hardware revision
-    property_override("ro.boot.hardware.revision", GetProperty("ro.boot.hwversion", "").c_str());
+    const auto hwversion = GetProperty("ro.boot.hwversion", "");
+    if (!hwversion.empty()) {
+        property_override("ro.boot.hardware.revision", hwversion);
+    }
 
     // Set dalvik heap configuration
     std::string heapstartsize, heapgrowthlimit, heapsize, heapminfree,
