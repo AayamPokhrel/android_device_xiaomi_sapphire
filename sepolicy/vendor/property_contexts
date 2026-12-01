@@ -1,5 +1,15 @@
 # Display
-ro.vendor.smart_dfps.enable              u:object_r:vendor_displayfeature_prop:s0
+persist.vendor.df.extcolor.proc          u:object_r:vendor_displayfeature_prop:s0 exact string
+persist.vendor.dfps.level                u:object_r:vendor_displayfeature_prop:s0 exact string
+persist.vendor.max.brightness            u:object_r:vendor_displayfeature_prop:s0 exact string
+persist.vendor.power.dfps.level          u:object_r:vendor_displayfeature_prop:s0 exact string
+ro.vendor.eyecare.level                  u:object_r:vendor_displayfeature_prop:s0 exact string
+ro.vendor.eyecare.threshold              u:object_r:vendor_displayfeature_prop:s0 exact string
+ro.vendor.hist.threshold                 u:object_r:vendor_displayfeature_prop:s0 exact string
+ro.vendor.histogram.enable               u:object_r:vendor_displayfeature_prop:s0 exact bool
+ro.vendor.smart_dfps.enable              u:object_r:vendor_displayfeature_prop:s0 exact bool
+ro.vendor.xiaomi.bl.poll                 u:object_r:vendor_displayfeature_prop:s0 exact bool
+vendor.displayfeature.entry.enable       u:object_r:vendor_displayfeature_prop:s0 exact string
 
 # Fastcharge HAL
 persist.vendor.sec.fastchg_enabled          u:object_r:vendor_fastcharge_prop:s0
