@@ -4,9 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-from extract_utils.file import File
 from extract_utils.fixups_blob import (
-    BlobFixupCtx,
     blob_fixup,
     blob_fixups_user_type,
 )
@@ -51,32 +49,6 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.imsrtpservice@3.1',
     ): lib_fixup_vendor_suffix,
 }
-
-
-def blob_fixup_thermald_devices(
-    ctx: BlobFixupCtx,
-    file: File,
-    file_path: str,
-    *args,
-    **kwargs,
-):
-    with open(file_path, 'r', newline='', encoding='utf-8') as f:
-        lines = f.readlines()
-
-    in_battery = False
-    for i, line in enumerate(lines):
-        if not in_battery and '#battery' in line:
-            in_battery = True
-            lines[i] = line.replace('select_higher: 1', 'select_higher: 0').replace('select_higher:1', 'select_higher:0')
-            continue
-
-        if in_battery:
-            lines[i] = line.replace('select_higher: 1', 'select_higher: 0').replace('select_higher:1', 'select_higher:0')
-            if ']' in line:
-                in_battery = False
-
-    with open(file_path, 'w', newline='', encoding='utf-8') as f:
-        f.writelines(lines)
 
 
 blob_fixups: blob_fixups_user_type = {
@@ -147,8 +119,6 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libhidlbase_shim.so'),
     'vendor/etc/seccomp_policy/c2audio.vendor.ext-arm64.policy': blob_fixup()
         .add_line_if_missing('setsockopt: 1'),
-    'vendor/etc/thermald-devices.conf': blob_fixup()
-        .call(blob_fixup_thermald_devices),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
