@@ -105,7 +105,7 @@ TARGET_GLOBAL_OPTIMIZATION := O3
 TARGET_GLOBAL_THINLTO := true
 
 # Init
-TARGET_INIT_VENDOR_LIB := //$(DEVICE_PATH):init_sapphire
+$(call soong_config_set,libinit,vendor_init_lib,//$(DEVICE_PATH):init_sapphire)
 TARGET_RECOVERY_DEVICE_MODULES := init_sapphire
 
 # Kernel

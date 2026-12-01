@@ -15,33 +15,20 @@
  */
 
 #include <cstdint>
-#include <cstdlib>
-#include <fstream>
-#include <string.h>
+#include <string>
 #include <unistd.h>
-#include <vector>
 
 #include <android-base/properties.h>
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
 #include <sys/_system_properties.h>
 #include <sys/sysinfo.h>
 
-#include "property_service.h"
 #include "vendor_init.h"
 
 using android::base::GetProperty;
 using std::string;
 
-std::vector<std::string> ro_props_default_source_order = {
-    "",
-    "odm.",
-    "product.",
-    "system.",
-    "system_dlkm.",
-    "system_ext.",
-    "vendor.",
-    "vendor_dlkm.",
-};
+namespace {
 
 bool IsRecoveryMode() {
     return access("/system/bin/recovery", F_OK) == 0;
@@ -81,14 +68,16 @@ void load_redmi_sapphiren() {
     property_override("vendor.usb.product_string", "Redmi Note 13 NFC");
 }
 
+}  // namespace
+
 void vendor_load_properties() {
     std::string hwname = GetProperty("ro.boot.hwname", "");
-    if (access("/system/bin/recovery", F_OK) != 0) {
-    if (hwname == "sapphire") {
-        load_redmi_sapphire();
-    } else if (hwname == "sapphiren") {
-        load_redmi_sapphiren();
-       }
+    if (!IsRecoveryMode()) {
+        if (hwname == "sapphire") {
+            load_redmi_sapphire();
+        } else if (hwname == "sapphiren") {
+            load_redmi_sapphiren();
+        }
     }
 
     // Set hardware revision
