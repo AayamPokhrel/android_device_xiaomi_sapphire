@@ -248,6 +248,7 @@ vendor.display.secure_preview_buffer_format=420_sp
 vendor.display.use_smooth_motion=1
 vendor.display.vds_allow_hwc=0
 vendor.gralloc.disable_ubwc=0
+vendor.gralloc.use_dma_buf_heaps=1
 vendor.gralloc.secure_preview_buffer_format=420_sp
 debug.hwui.renderer=skiagl
 debug.renderengine.backend=skiaglthreaded

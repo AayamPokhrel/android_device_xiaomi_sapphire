@@ -1,0 +1,63 @@
+soong_namespace {
+    imports: [
+        "hardware/qcom-caf/sm8250",
+        "vendor/qcom/opensource/commonsys-intf/display",
+        "vendor/qcom/opensource/display",
+    ],
+}
+
+// Vendor and SP-HAL linker namespaces search ODM before vendor.
+cc_library_shared {
+    name: "libgralloccore.sapphire",
+    stem: "libgralloccore",
+    compile_multilib: "both",
+    defaults: [
+        "qtidisplay_defaults",
+    ],
+    sanitize: {
+        integer_overflow: true,
+    },
+    device_specific: true,
+    header_libs: [
+        "display_headers",
+        "libvmmem_headers",
+    ],
+    include_dirs: [
+        "system/memory/libion/include",
+        "system/memory/libion/kernel-headers",
+    ],
+    shared_libs: [
+        "libqdMetaData",
+        "libdl",
+        "libbase",
+        "libdmabufheap",
+        "//vendor/xiaomi/sapphire:prebuilt_libvmmem",
+        "libgrallocutils",
+        "libgralloctypes",
+        "libgralloc.qti",
+        "libhidlbase",
+        "libion",
+        "android.hardware.graphics.mapper@2.1",
+        "android.hardware.graphics.mapper@3.0",
+        "android.hardware.graphics.mapper@4.0",
+    ],
+    cflags: [
+        "-DLOG_TAG=\"qdgralloc\"",
+        "-D__QTI_DISPLAY_GRALLOC__",
+        "-Wno-sign-conversion",
+        "-Wno-unused-parameter",
+    ] + select(soong_config_variable("qtidisplay", "target_uses_legacy_buffer_alignment"), {
+        "true": ["-DUSE_LEGACY_BUFFER_ALIGNMENT"],
+        default: [],
+    }),
+    export_cflags: select(soong_config_variable("qtidisplay", "gralloc_handle_has_reserved_size"), {
+        "true": ["-DGRALLOC_HANDLE_HAS_RESERVED_SIZE"],
+        default: [],
+    }),
+    srcs: [
+        "gr_allocator.cpp",
+        "gr_buf_mgr.cpp",
+        "gr_dma_heap.cpp",
+        "gr_ion_alloc.cpp",
+    ],
+}

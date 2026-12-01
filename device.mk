@@ -209,6 +209,7 @@ PRODUCT_PACKAGES += \
     libdisplayconfig.qti \
     libdisplayconfig.system.qti \
     libgralloc.qti \
+    libgralloccore.sapphire \
     libqdMetaData \
     libqdMetaData.system \
     libsdmcore \
@@ -583,6 +584,7 @@ PRODUCT_COPY_FILES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
+    $(LOCAL_PATH)/display \
     hardware/xiaomi
 
 # Telephony
