@@ -204,8 +204,6 @@ on boot
     wait /dev/qg
     start vendor.hvdcp_opti
 
-#Start mi_thermald
-    start mi_thermald
 
 on boot && property:persist.vendor.usb.controller.default=*
     setprop vendor.usb.controller ${persist.vendor.usb.controller.default}
@@ -222,8 +220,6 @@ on charger
     setprop vendor.usb.controller 4e00000.dwc3
     setprop sys.usb.configfs 1
 
-#Start mi_thermald
-    start mi_thermald
 
 #pd-mapper
 service vendor.pd_mapper /vendor/bin/pd-mapper
@@ -237,12 +233,6 @@ service vendor.per_mgr /vendor/bin/pm-service
     user system
     group system
     ioprio rt 4
-
-service mi_thermald /system/vendor/bin/mi_thermald
-    class main
-    user root
-    group system
-    seclabel u:r:mi_thermald:s0
 
 service vendor.per_proxy /vendor/bin/pm-proxy
     class core
