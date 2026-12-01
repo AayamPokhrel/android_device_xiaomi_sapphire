@@ -15,7 +15,7 @@ on post-fs-data
     mkdir /mnt/vendor/persist/fpc 0770 system system
     mkdir /data/vendor/nfc 0770 nfc nfc
 
-on post-fs
+on post-fs && property:ro.boot.hwname=sapphiren
     start stflashtool
 
 on boot
@@ -57,8 +57,6 @@ on boot
     chmod 0660 /sys/bus/platform/devices/soc:fpc1020/modalias
     chmod 0660 /sys/bus/platform/devices/soc:fpc1020/compatible_all
 
-    start nfc_hal_service
-
 on property:sys.boot_completed=1
     # Only owner can acces this node
     chmod 440 /proc/net/unix
@@ -67,6 +65,7 @@ service stflashtool /vendor/bin/STFlashTool
     class late_start
     group nfc
     user nfc
+    disabled
     oneshot
 
 service vendor.goodix-events /vendor/bin/init.goodix.events.sh
