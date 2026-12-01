@@ -1,3 +1,10 @@
+# RenderEngine blur
+debug.renderengine.blur_algorithm=kawase
+# Render glass blur at one eighth resolution on each axis.
+persist.sys.sf.gb_scale=0.125
+# Reduce blur work on layers covered by another blur.
+persist.sys.sf.stacked_blur=true
+
 # Brightness Curve
 persist.sys.brightness.low.gamma=true
 
