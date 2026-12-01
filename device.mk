@@ -575,6 +575,11 @@ PRODUCT_PACKAGES += \
 BOARD_SHIPPING_API_LEVEL := 33
 PRODUCT_SHIPPING_API_LEVEL := $(BOARD_SHIPPING_API_LEVEL)
 
+# Per-SKU product identity used by init and OTA metadata generation
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/ota/build_sapphire.prop:$(TARGET_COPY_OUT_PRODUCT)/etc/sapphire/build_sapphire.prop \
+    $(LOCAL_PATH)/configs/ota/build_sapphiren.prop:$(TARGET_COPY_OUT_PRODUCT)/etc/sapphire/build_sapphiren.prop
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \

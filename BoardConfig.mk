@@ -19,6 +19,7 @@ BUILD_BROKEN_MISSING_REQUIRED_MODULES := true
 
 # A/B
 AB_OTA_UPDATER := true
+BOOT_VAR_OTA_CONFIG := $(DEVICE_PATH)/configs/ota/boot_variables.txt
 
 AB_OTA_PARTITIONS += \
     boot \
