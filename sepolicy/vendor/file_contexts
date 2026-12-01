@@ -36,6 +36,18 @@
 /dev/dma_heap/qcom,qseecom    u:object_r:vendor_dmabuf_qseecom_heap_device:s0
 /dev/dma_heap/qcom,qseecom-ta u:object_r:vendor_dmabuf_qseecom_ta_heap_device:s0
 
+/(odm|vendor/odm)/lib(64)?/libgralloccore\.so u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libvmmem\.so u:object_r:same_process_hal_file:s0
+
+# Graphics buffers and the secure VMs to which gralloc can lend them
+/dev/dma_heap/qcom,system          u:object_r:vendor_dmabuf_system_heap_device:s0
+/dev/dma_heap/qcom,system-uncached u:object_r:vendor_dmabuf_system_uncached_heap_device:s0
+/dev/dma_heap/qcom,secure-pixel    u:object_r:vendor_dmabuf_secure_pixel:s0
+/dev/dma_heap/qcom,secure-cdsp     u:object_r:vendor_dmabuf_secure_cdsp_heap_device:s0
+/dev/dma_heap/qcom,display         u:object_r:vendor_dmabuf_display_heap_device:s0
+/dev/membuf                        u:object_r:vendor_membuf_dev:s0
+/dev/mem_buf_vm/qcom,cp_(sec_display|camera|camera_preview|cdsp) u:object_r:vendor_sapphire_display_vm_device:s0
+
 # Mac Address
 /data/vendor/mac_addr(/.*)? u:object_r:vendor_mac_vendor_data_file:s0
 /vendor/bin/nv_mac u:object_r:vendor_wcnss_service_exec:s0
