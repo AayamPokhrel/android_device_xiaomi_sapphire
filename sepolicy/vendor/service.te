@@ -1,0 +1,4 @@
+type vendor_hal_vnddisplayconfig_service, hal_service_type, service_manager_type;
+type vendor_hal_dataconnection_service, hal_service_type, service_manager_type;
+type vendor_hal_diaghal_service, hal_service_type, service_manager_type;
+type vendor_hal_txpwr_service, hal_service_type, service_manager_type;

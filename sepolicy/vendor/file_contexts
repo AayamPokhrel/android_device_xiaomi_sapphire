@@ -72,3 +72,22 @@
 /(vendor|system/vendor)/bin/mi_thermald                 u:object_r:mi_thermald_exec:s0
 /(vendor|system/vendor)/bin/batterysecret               u:object_r:batterysecret_exec:s0
 /data/vendor/thermal(/.*)?                             u:object_r:vendor_sapphire_thermal_data_file:s0
+
+# Missing HAL and vendor daemon labels
+/(vendor|system/vendor)/bin/hw/android\.hardware\.gnss-aidl-service-qti u:object_r:vendor_hal_gnss_qti_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.drm-service\.widevine u:object_r:vendor_hal_drm_widevine_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.qti\.hardware\.perf-hal-service u:object_r:vendor_hal_perf_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.usb@1\.2-service-qti u:object_r:vendor_hal_usb_qti_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.qti\.media\.c2audio@1\.0-service u:object_r:mediacodec_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.dolby\.media\.c2@1\.0-service u:object_r:mediacodec_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.dolby\.hardware\.dms@2\.0-service u:object_r:hal_dms_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hw\.touchfeature@1\.0-service u:object_r:vendor_hal_touchfeature_default_exec:s0
+/(vendor|system/vendor)/bin/qms                        u:object_r:vendor_qms_exec:s0
+/(vendor|system/vendor)/bin/qcc-vendor                 u:object_r:vendor_qccvendor_exec:s0
+/(vendor|system/vendor)/bin/qsap_qapeservice           u:object_r:vendor_qsap_qapeservice_exec:s0
+/(vendor|system/vendor)/bin/battery_stats              u:object_r:vendor_battery_stats_exec:s0
+/(vendor|system/vendor)/bin/thermal-engine-v2          u:object_r:vendor_thermal-engine_exec:s0
+
+# Device nodes
+/dev/xiaomi-touch                                      u:object_r:touchfeature_device:s0
+/dev/0:0:0:[0-9]+                                      u:object_r:vendor_bsg_device:s0

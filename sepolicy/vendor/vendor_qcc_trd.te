@@ -1,3 +1,5 @@
 type vendor_qcc_trd_2, domain;
-allow vendor_qcc_trd vendor_sysfs_microdump:dir { search };
+allow vendor_qcc_trd vendor_sysfs_microdump:dir r_dir_perms;
+allow vendor_qcc_trd vendor_sysfs_microdump:file rw_file_perms;
+allow vendor_qcc_trd vendor_qtrsdkservice_service:service_manager find;
 allow vendor_qcc_trd_2 vendor_sysfs_microdump:dir search;

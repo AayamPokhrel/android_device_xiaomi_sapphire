@@ -1,0 +1,24 @@
+# Minimal daemon domains for QTI vendor services absent in legacy-um
+hal_attribute(vendor_txpwr_qti)
+type vendor_qms, domain;
+type vendor_qms_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_qms)
+hal_server_domain_bypass(vendor_qms, vendor_txpwr_qti)
+hal_attribute_service(vendor_txpwr_qti, vendor_hal_txpwr_service)
+net_domain(vendor_qms)
+
+type vendor_qccvendor, domain;
+type vendor_qccvendor_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_qccvendor)
+
+type vendor_qsap_qapeservice, domain;
+type vendor_qsap_qapeservice_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_qsap_qapeservice)
+
+type vendor_battery_stats, domain;
+type vendor_battery_stats_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_battery_stats)
+allow vendor_battery_stats vendor_sysfs_battery_supply:dir r_dir_perms;
+allow vendor_battery_stats vendor_sysfs_battery_supply:{file lnk_file} r_file_perms;
+allow vendor_battery_stats vendor_sysfs_usb_supply:dir r_dir_perms;
+allow vendor_battery_stats vendor_sysfs_usb_supply:{file lnk_file} r_file_perms;

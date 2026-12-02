@@ -1,0 +1,9 @@
+type vendor_hal_touchfeature_hwservice, hwservice_manager_type, protected_hwservice;
+type vendor_hal_touchfeature_default, domain;
+type vendor_hal_touchfeature_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_hal_touchfeature_default)
+hwbinder_use(vendor_hal_touchfeature_default)
+add_hwservice(vendor_hal_touchfeature_default, vendor_hal_touchfeature_hwservice)
+allow vendor_hal_touchfeature_default touchfeature_device:chr_file rw_file_perms;
+allow vendor_hal_touchfeature_default sysfs_tp_fodstatus:dir r_dir_perms;
+allow vendor_hal_touchfeature_default sysfs_tp_fodstatus:file rw_file_perms;
