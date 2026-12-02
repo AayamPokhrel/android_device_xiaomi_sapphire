@@ -145,8 +145,6 @@ ro.bluetooth.a2dp_offload.supported=true
 
 # Blur
 ro.surface_flinger.supports_background_blur=1
-ro.miui.has_real_blur=1
-persist.sys.background_blur_supported=true
 
 # Camera
 camera.disable_zsl_mode=1
@@ -177,9 +175,7 @@ persist.vendor.dpm.vndr.idletimer.mode=default
 drm.service.enabled=true
 
 # Display
-debug.egl.hw=0
 debug.hwui.skip_eglmanager_telemetry=true
-debug.mdpcomp.logs=0
 debug.sf.auto_latch_unsignaled=0
 debug.sf.use_phase_offsets_as_durations=1
 debug.sf.defer_refresh_rate_when_off=1
@@ -195,13 +191,11 @@ debug.sf.enable_hwc_vds=1
 debug.sf.enable_gl_backpressure=0
 debug.sf.frame_rate_multiple_threshold=120
 debug.sf.enable_transaction_tracing=false
-debug.sf.hw=0
 debug.sf.predict_hwc_composition_strategy=0
 debug.sf.disable_client_composition_cache=0
 debug.sf.treat_170m_as_sRGB=1
 persist.sys.sf.color_mode=0
 persist.sys.sf.color_saturation=1.0
-ro.config.avoid_gfx_accel=false
 persist.sys.sf.native_mode=0
 ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
 ro.surface_flinger.has_HDR_display=true
@@ -247,35 +241,12 @@ debug.hwui.renderer=skiagl
 debug.renderengine.backend=skiaglthreaded
 debug.hwui.skia_tracing_enabled=false
 debug.hwui.skia_use_perfetto_track_events=false
-renderthread.skia.reduceopstasksplitting=true
 debug.sdm.support_writeback=0
 
 # Disable logs
 debug.systemui.latency_tracking=0
-persist.sample.eyetracking.log=0
-ro.com.google.locationfeatures=0
-ro.com.google.networklocation=0
-media.metrics.enabled=0
-sys.debug.watchdog=0
-media.metrics=0
-config.stats=0
-persist.traced.enable=0
-persist.sample.eyetracking.log=0
 debug.atrace.tags.enableflags=0
-debugtool.anrhistory=0
-profiler.debugmonitor=false
-profiler.launch=false
-profiler.hung.dumpdobugreport=false
-debug.atrace.tags.enableflags=0
-profiler.force_disable_ulog=true
-profiler.force_disable_err_rpt=true
-debug.atrace.tags.enableflags=0
-logd.statistics=0
-persist.sys.loglevel=0
-sys.log.app=0
-trustkernel.log.state=disable
 debug.mdpcomp.logs=0
-debug.atrace.tags.enableflags=0
 
 # Displayfeature
 ro.vendor.all_modes.colorpick_adjust=true
@@ -306,9 +277,6 @@ vendor.hw.fm.init=0
 # FRP
 ro.frp.pst=/dev/block/bootdevice/by-name/frp
 
-# FS-verity
-ro.apk_verity.mode=2
-
 # Gatekeeper
 vendor.gatekeeper.is_security_level_spu=0
 
@@ -327,16 +295,6 @@ ro.control_privapp_permissions=enforce
 # Media
 media.stagefright.thumbnail.prefer_hw_codecs=true
 vendor.mm.enable.qcom_parser=16711663
-persist.mm.enable.prefetch=true
-
-# Reduce the delay before killing inactive processes
-persist.sys.purgeable_assets=1
-
-# Miscellaneous performance tweaks
-persist.service.lgospd.enable=0
-persist.service.pcsync.enable=0
-persist.service.mount.playsnd=0
-ro.config.nocheckin=1
 
 # Netflix
 vendor.netflix.bsp_rev=Q6115-31409-1
@@ -401,25 +359,7 @@ ro.hardware.wlan.chip=wcn3988
 # Zygote
 zygote.critical_window.minute=10
 
-# Touch Hax 
-touch.size.scale=1
-touch.size.bias=0
-touch.size.isSummed=0
-touch.pressure.scale=0.001
-touch.distance.calibration=none
-touch.distance.scale=0
-touch.coverage.calibration=box
-touch.gestureMode=spots
-MultitouchSettleInterval=1ms
-MultitouchMinDistance=1px
-TapInterval=1ms
-TapSlop=1px
-
 # Fling
-ro.min.fling_velocity=160
-ro.max.fling_velocity=20000
-ro.max.fling_velocity=20000
 ro.vendor.qti.cgroup_follow.enable=true
 persist.vendor.qti.inputopts.enable=true
 persist.vendor.qti.inputopts.movetouchslop=0.6
-ro.qcom.adreno.qgl.ShaderStorageImageExtendedFormats=0
