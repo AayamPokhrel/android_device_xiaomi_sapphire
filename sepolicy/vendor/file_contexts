@@ -84,6 +84,7 @@
 /(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hw\.touchfeature@1\.0-service u:object_r:vendor_hal_touchfeature_default_exec:s0
 /(vendor|system/vendor)/bin/qms                        u:object_r:vendor_qms_exec:s0
 /(vendor|system/vendor)/bin/qcc-vendor                 u:object_r:vendor_qccvendor_exec:s0
+/(vendor|system/vendor)/bin/engine-service              u:object_r:vendor_location_engine_service_exec:s0
 /(vendor|system/vendor)/bin/qsap_qapeservice           u:object_r:vendor_qsap_qapeservice_exec:s0
 /(vendor|system/vendor)/bin/battery_stats              u:object_r:vendor_battery_stats_exec:s0
 /(vendor|system/vendor)/bin/thermal-engine-v2          u:object_r:vendor_thermal-engine_exec:s0

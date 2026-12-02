@@ -1,0 +1,20 @@
+type vendor_location_engine_service, domain;
+type vendor_location_engine_service_exec, exec_type, vendor_file_type, file_type;
+
+domain_auto_trans(vendor_location, vendor_location_engine_service_exec, vendor_location_engine_service)
+allow vendor_location_engine_service vendor_location:fd use;
+
+allow vendor_location_engine_service tee_device:chr_file rw_file_perms;
+
+allow vendor_location_engine_service vendor_location_data_file:dir create_dir_perms;
+allow vendor_location_engine_service vendor_location_data_file:file create_file_perms;
+
+allow vendor_location_engine_service vendor_location_socket:sock_file { create write unlink };
+allow vendor_location_engine_service vendor_location_socket:{ sock_file lnk_file } r_file_perms;
+allow vendor_location_engine_service vendor_location_socket:dir rw_dir_perms;
+
+allow vendor_location_engine_service vendor_hal_gnss_qti:unix_dgram_socket sendto;
+
+userdebug_or_eng(`
+  allow shell vendor_location_engine_service_exec:file rx_file_perms;
+')

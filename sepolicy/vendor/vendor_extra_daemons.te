@@ -5,14 +5,23 @@ type vendor_qms_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(vendor_qms)
 hal_server_domain_bypass(vendor_qms, hal_txpwr_qti)
 hal_attribute_service(hal_txpwr_qti, vendor_hal_txpwr_service)
+binder_use(vendor_qms)
 vndbinder_use(vendor_qms)
 net_domain(vendor_qms)
+allow vendor_qms self:capability net_admin;
+allow vendor_qms self:{ qipcrtr_socket netlink_generic_socket } create_socket_perms_no_ioctl;
+add_service(vendor_qms, vendor_qms_service)
 
 type vendor_qccvendor, domain;
 type vendor_qccvendor_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(vendor_qccvendor)
 hwbinder_use(vendor_qccvendor)
 get_prop(vendor_qccvendor, hwservicemanager_prop)
+allow vendor_qccvendor self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow vendor_qccvendor vendor_qcc_trd_data_file:dir create_dir_perms;
+allow vendor_qccvendor vendor_qcc_trd_data_file:file create_file_perms;
+set_prop(vendor_qccvendor, vendor_qcc_prop)
+hal_server_domain(vendor_qccvendor, vendor_hal_qccvndhal)
 
 type vendor_qsap_qapeservice, domain;
 type vendor_qsap_qapeservice_exec, exec_type, vendor_file_type, file_type;

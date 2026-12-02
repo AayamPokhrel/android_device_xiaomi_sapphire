@@ -19,6 +19,11 @@ genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/mipi_rw u:obj
 genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/panel_info u:object_r:vendor_sysfs_displayfeature:s0
 genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/dynamic_fps u:object_r:vendor_sysfs_graphics:s0
 
+# Performance
+genfscon sysfs /kernel/msm_performance/parameters/cpu_min_freq u:object_r:vendor_sysfs_msm_perf:s0
+genfscon sysfs /kernel/msm_performance/parameters/cpu_max_freq u:object_r:vendor_sysfs_msm_perf:s0
+genfscon sysfs /devices/virtual/thermal/thermal_message/boost u:object_r:vendor_sysfs_msm_perf:s0
+
 # Extcon
 genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:bolero-codec/va-macro/extcon u:object_r:sysfs_extcon:s0
 genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:bolero-codec/wcd937x-codec/extcon u:object_r:sysfs_extcon:s0

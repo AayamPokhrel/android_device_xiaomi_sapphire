@@ -1,3 +1,4 @@
 type vendor_qtrsdkservice_service, vndservice_manager_type;
+type vendor_qms_service, vndservice_manager_type;
 type vendor_xtra_service, vndservice_manager_type;
 type vendor_nwmgr_service, vndservice_manager_type;
