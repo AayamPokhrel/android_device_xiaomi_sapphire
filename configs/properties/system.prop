@@ -1,5 +1,7 @@
 # RenderEngine blur
 debug.renderengine.blur_algorithm=kawase
+ro.sf.blurs_are_expensive=0
+ro.launcher.blur.appLaunch=1
 # Render glass blur at one eighth resolution on each axis.
 persist.sys.sf.gb_scale=0.125
 # Reduce blur work on layers covered by another blur.
@@ -22,7 +24,6 @@ sys.fp.miui.token=0
 
 # Deep Sleep
 pm.sleep_mode=1
-vendor.post_boot.parsed=1s
 
 # IMS Debugging
 persist.vendor.ims.disableADBLogs=1
@@ -48,7 +49,7 @@ debug.hwui.skia_atrace_enabled=false
 
 # LMKD
 ro.config.low_ram=false
-ro.lmk.use_minfree_levels=true
+ro.lmk.use_minfree_levels=false
 ro.lmk.kill_timeout_ms=100
 ro.lmk.swap_util_max=90
 ro.lmk.debug=false
