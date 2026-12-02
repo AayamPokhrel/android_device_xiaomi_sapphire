@@ -607,7 +607,8 @@ PRODUCT_PACKAGES += \
     qti_telephony_utils.xml \
     qti_telephony_utils_prd.xml \
     telephony-ext \
-    xiaomi-telephony-stub
+    xiaomi-telephony-stub \
+    SapphireQtiTelephonyCompat
 
 PRODUCT_BOOT_JARS += \
     telephony-ext \
