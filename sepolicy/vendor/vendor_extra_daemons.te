@@ -1,10 +1,10 @@
 # Minimal daemon domains for QTI vendor services absent in legacy-um
-hal_attribute(vendor_txpwr_qti)
+hal_attribute(txpwr_qti)
 type vendor_qms, domain;
 type vendor_qms_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(vendor_qms)
-hal_server_domain_bypass(vendor_qms, vendor_txpwr_qti)
-hal_attribute_service(vendor_txpwr_qti, vendor_hal_txpwr_service)
+hal_server_domain_bypass(vendor_qms, hal_txpwr_qti)
+hal_attribute_service(hal_txpwr_qti, vendor_hal_txpwr_service)
 net_domain(vendor_qms)
 
 type vendor_qccvendor, domain;
