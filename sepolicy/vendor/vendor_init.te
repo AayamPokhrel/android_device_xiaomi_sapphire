@@ -21,6 +21,6 @@ allow vendor_qti_init_shell configfs:{
 } create_file_perms;
 
 allow vendor_init vendor_qg_device:chr_file getattr;
-allow vendor_init tombstone_data_file:dir search;
+allow vendor_init tombstone_data_file:dir create_dir_perms;
 allow vendor_init proc_sched:file rw_file_perms;
 allow vendor_init vendor_sysfs_ssr:file setattr;

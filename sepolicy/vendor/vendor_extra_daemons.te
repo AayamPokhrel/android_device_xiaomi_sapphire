@@ -5,11 +5,14 @@ type vendor_qms_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(vendor_qms)
 hal_server_domain_bypass(vendor_qms, hal_txpwr_qti)
 hal_attribute_service(hal_txpwr_qti, vendor_hal_txpwr_service)
+vndbinder_use(vendor_qms)
 net_domain(vendor_qms)
 
 type vendor_qccvendor, domain;
 type vendor_qccvendor_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(vendor_qccvendor)
+hwbinder_use(vendor_qccvendor)
+get_prop(vendor_qccvendor, hwservicemanager_prop)
 
 type vendor_qsap_qapeservice, domain;
 type vendor_qsap_qapeservice_exec, exec_type, vendor_file_type, file_type;

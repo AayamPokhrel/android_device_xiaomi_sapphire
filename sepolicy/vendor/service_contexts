@@ -3,3 +3,4 @@ vendor.qti.hardware.data.connectionfactory.IFactory/slot0        u:object_r:vend
 vendor.qti.hardware.data.connectionfactory.IFactory/slot1        u:object_r:vendor_hal_dataconnection_service:s0
 vendor.qti.diaghal.Idiag/default                                 u:object_r:vendor_hal_diaghal_service:s0
 vendor.qti.data.txpwrservice.ITxPwrService/default               u:object_r:vendor_hal_txpwr_service:s0
+android.hardware.drm.IDrmFactory/widevine                        u:object_r:hal_drm_service:s0

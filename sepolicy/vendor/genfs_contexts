@@ -96,3 +96,8 @@ genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2
 # Microdump & Touch
 genfscon sysfs /module/microdump_collector/parameters/enable_microdump u:object_r:vendor_sysfs_microdump:s0
 genfscon sysfs /devices/virtual/touch/touch_dev/palm_sensor u:object_r:sysfs_tp_fodstatus:s0
+
+# QFPROM
+genfscon sysfs /devices/platform/soc/soc:qfprom@0/feat_conf5 u:object_r:vendor_sysfs_qfprom:s0
+genfscon sysfs /devices/platform/soc/soc:qfprom@0/feat_conf10 u:object_r:vendor_sysfs_qfprom:s0
+genfscon sysfs /devices/platform/soc/soc:qfprom@0/feat_conf11 u:object_r:vendor_sysfs_qfprom:s0

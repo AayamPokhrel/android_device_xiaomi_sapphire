@@ -1,1 +1,3 @@
 vndbinder_use(vendor_cnd)
+allow vendor_cnd vendor_nwmgr_service:service_manager find;
+binder_call(vendor_cnd, vendor_dpmd)
