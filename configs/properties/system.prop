@@ -15,17 +15,11 @@ persist.sys.brightness.low.gamma=true
 # CNE
 persist.vendor.cne.feature=1
 
-# Disable MTE Async for system server
-persist.arm64.memtag.system_server=off
-
 # Ftrace
 persist.debug.ftrace_events_disable=Yes
 
 # Fingerprint
 sys.fp.miui.token=0
-
-# Deep Sleep
-pm.sleep_mode=1
 
 # IMS Debugging
 persist.vendor.ims.disableADBLogs=1
@@ -38,41 +32,17 @@ persist.dbg.vt_avail_ovr=1
 
 # Feature flags
 persist.sys.fflag.override.settings_enable_monitor_phantom_procs=false
-ro.com.google.locationfeatures=0
-ro.com.google.networklocation=0
-media.metrics.enabled=0
-persist.sample.eyetracking.log=0
-sys.debug.watchdog=0
-config.stats=0
-debugtool.anrhistory=0
-profiler.debugmonitor=false
-profiler.launch=false
-profiler.hung.dumpdobugreport=false
-profiler.force_disable_ulog=true
-profiler.force_disable_err_rpt=true
-logd.statistics=0
-persist.sys.loglevel=0
-sys.log.app=0
-ro.config.nocheckin=1
-ro.apk_verity.mode=2
-persist.mm.enable.prefetch=true
-persist.sys.purgeable_assets=1
-ro.min.fling_velocity=160
-ro.max.fling_velocity=20000
-ro.qcom.adreno.qgl.ShaderStorageImageExtendedFormats=0
 
 # Fwk-Detect
 ro.vendor.qti.va_aosp.support=1
 
-# Hint Manager
-debug.hwui.use_hint_manager=true
-debug.hwui.target_cpu_time_percent=30
-
-# HWUI
+# HWUI / SurfaceFlinger
+debug.sf.enable_hwc_vds=0
+debug.sf.latch_unsignaled=1
 debug.hwui.skia_atrace_enabled=false
+debug.hwui.skip_eglmanager_telemetry=true
 
 # LMKD
-ro.config.low_ram=false
 ro.lmk.use_minfree_levels=false
 ro.lmk.kill_timeout_ms=100
 ro.lmk.swap_util_max=90
@@ -98,10 +68,10 @@ persist.backup.ntpServer=0.pool.ntp.org
 
 # Radio
 DEVICE_PROVISIONED=1
+persist.rcs.supported=1
 persist.vendor.radio.atfwd.start=true
 ril.subscription.types=NV,RUIM
-rild.libpath=/vendor/lib64/libril-qc-hal-qmi.so
-ro.telephony.default_network=33,33
+ro.telephony.default_network=22,22
 telephony.lteOnCdmaDevice=1
 
 # SdCardFS
@@ -114,5 +84,7 @@ ro.soc.manufacturer=QTI
 persist.vendor.sensors.enable.mag_filter=true
 
 # SSR
-persist.vendor.ssr.enable_ramdumps=1
 persist.vendor.ssr.restart_level=ALL_ENABLE
+
+# Multi-Gen LRU
+persist.device_config.mglru_native.lru_gen_config=core
