@@ -1,0 +1,2 @@
+# Allow sscrpcd / sensors daemon to allocate from system dmabuf heap
+allow vendor_sensors dmabuf_system_heap_device:chr_file r_file_perms;

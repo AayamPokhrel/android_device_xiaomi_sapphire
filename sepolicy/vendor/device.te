@@ -17,3 +17,6 @@ type vendor_sapphire_display_vm_device, dev_type;
 
 # Touch
 type touchfeature_device, dev_type;
+
+# Audio AGM
+type vendor_agm_device, dev_type;

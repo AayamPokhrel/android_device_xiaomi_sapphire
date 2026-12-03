@@ -11,10 +11,8 @@ ro.vendor.smart_dfps.enable              u:object_r:vendor_displayfeature_prop:s
 ro.vendor.xiaomi.bl.poll                 u:object_r:vendor_displayfeature_prop:s0 exact bool
 vendor.displayfeature.entry.enable       u:object_r:vendor_displayfeature_prop:s0 exact string
 
-# Fastcharge HAL
-persist.vendor.sec.fastchg_enabled          u:object_r:vendor_fastcharge_prop:s0
-
 # Fingerprint
+persist.vendor.fingerprint.              u:object_r:vendor_fp_prop:s0
 persist.vendor.fpc.                      u:object_r:vendor_fp_prop:s0
 persist.vendor.goodix.                   u:object_r:vendor_fp_prop:s0
 persist.vendor.sys.fp.                   u:object_r:vendor_fp_prop:s0
@@ -29,6 +27,8 @@ vendor.sys.fp.                           u:object_r:vendor_fp_prop:s0
 # Radio
 ro.vendor.ril.svlte1x  u:object_r:vendor_radio_prop:s0
 ro.vendor.ril.svdo  u:object_r:vendor_radio_prop:s0
+ro.vendor.oem.sno   u:object_r:vendor_sno_prop:s0 exact string
+ro.vendor.oem.psno  u:object_r:vendor_sno_prop:s0 exact string
 
 vendor.all.modules.ready       u:object_r:vendor_sapphire_modules_ready_prop:s0 exact bool
 vendor.sys.thermal.data.path   u:object_r:vendor_sapphire_thermal_path_prop:s0 exact string

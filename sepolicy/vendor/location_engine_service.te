@@ -14,6 +14,7 @@ allow vendor_location_engine_service vendor_location_socket:{ sock_file lnk_file
 allow vendor_location_engine_service vendor_location_socket:dir rw_dir_perms;
 
 allow vendor_location_engine_service vendor_hal_gnss_qti:unix_dgram_socket sendto;
+allow vendor_location_engine_service vendor_location:unix_dgram_socket { read write sendto };
 
 userdebug_or_eng(`
   allow shell vendor_location_engine_service_exec:file rx_file_perms;
