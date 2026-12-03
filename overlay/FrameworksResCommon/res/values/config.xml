@@ -244,9 +244,6 @@
     <!-- Flag indicating which package name can access the persistent data partition -->
     <string name="config_persistentDataPackageName" translatable="false">com.google.android.gms</string>
 
-    <!--  Define optional package verifier name -->
-    <string name="config_optionalPackageVerifierName" translatable="false">seemp.service</string>
-
     <!-- Flag specifying whether VoLTE is available on device -->
     <bool name="config_device_volte_available">true</bool>
 
@@ -321,28 +318,31 @@
         <item>30</item>
     </integer-array>
 
-    <!-- Vibrator pattern for feedback when selecting a day/month/year date of a Calendar -->
-    <integer-array name="config_calendarDateVibePattern">
-        <item>125</item>
+    <!-- Vibrator pattern for feedback that simulates a double click effect -->
+    <integer-array name="config_doubleClickVibePattern">
+        <item>0</item>
+        <item>30</item>
+        <item>100</item>
         <item>30</item>
     </integer-array>
 
-    <!-- Vibrator pattern for feedback about booting with safe mode enabled -->
-    <integer-array name="config_safeModeEnabledVibePattern">
+    <!-- Vibrator pattern to be used as the default for notifications
+         that specify DEFAULT_VIBRATE. -->
+    <integer-array name="config_defaultNotificationVibePattern">
         <item>0</item>
-        <item>1</item>
-        <item>20</item>
-        <item>21</item>
-        <item>500</item>
-        <item>600</item>
+        <item>350</item>
+        <item>250</item>
+        <item>350</item>
     </integer-array>
 
-    <!-- Vibrator pattern for feedback about hitting a scroll barrier -->
-    <integer-array name="config_scrollBarrierVibePattern">
+    <!-- Vibrator pattern to be used as the default for notifications
+         that do not specify vibration but vibrate anyway because the device
+         is in vibrate mode. -->
+    <integer-array name="config_notificationFallbackVibePattern">
         <item>0</item>
-        <item>15</item>
-        <item>10</item>
-        <item>10</item>
+        <item>100</item>
+        <item>150</item>
+        <item>100</item>
     </integer-array>
 
 <!-- The default intensity level for haptic feedback. See
@@ -389,9 +389,6 @@
     <!-- If this is true, the screen will fade off. -->
     <bool name="config_animateScreenLights">false</bool>
 
-    <!-- Whether to enable Lineage Health Service -->
-    <bool name="config_lineageHealthSupported">true</bool>
-
     <!-- Whether WiFi display is supported by this device.
          There are many prerequisites for this feature to work correctly.
          Here are a few of them:
@@ -408,11 +405,6 @@
 
     <!-- If true, the display will be shifted around in ambient mode. -->
     <bool name="config_enableBurnInProtection">true</bool>
-
-    <!-- If not empty, sets the AVC codec profile level used for the internal screen recorder.
-         Possible values: 3, 3.1, 3.2, 4, 4.1, 4.2
-    -->
-    <string name="config_screenRecorderAVCProfileLevel" translatable="false">3.1</string>
 
     <!-- Flag indicating whether the surface flinger is inefficient
          at performing a blur.  Used by parts of the UI to turn off
@@ -459,33 +451,13 @@
          fading edges is prohibitively expensive on most GPUs. -->
     <bool name="config_ui_enableFadingMarquee">true</bool>
 
-    <!-- Determines whether the shell features all run on another thread. This is to be overrided
-         by the resources of the app using the Shell library. -->
-    <bool name="config_enableShellMainThread">true</bool>
+    <!-- Whether doze is enabled by default -->
+    <bool name="config_dozeEnabled">true</bool>
 
-    <string-array name="configs_base">
-        <!-- ART heap compaction for cached apps -->
-        <item>activity_manager/use_compaction=true</item>
+    <!-- Control whether the pickup gesture is enabled by default -->
+    <bool name="config_dozePickupGestureEnabled">true</bool>
 
-        <!-- Allow more cached apps in the background -->
-        <item>activity_manager/max_cached_processes=64</item>
-    </string-array>
-
-    <!-- Whether device has Turbo power charging support -->
-    <bool name="config_hasTurboPowerCharger">true</bool>
-
-    <!-- Whether doze feature is enabled by default in settings -->
-    <bool name="config_doze_enabled_by_default">true</bool>
     <!-- Whether device supports sensor based doze customizations -->
     <bool name="config_dozePulsePickup">true</bool>
-    <bool name="config_dozePulseTilt">true</bool>
-    <bool name="config_dozePulseProximity">true</bool>
-    <bool name="config_deviceHaveWakeUpProximity">true</bool>
-
-        <!-- Pocket Lock -->
-    <bool name="config_pocketModeSupported">false</bool>
-
-        <!-- Show 5G toggle in internet dialog when available -->
-    <bool name="config_supportsVONR">false</bool>
 
 </resources>

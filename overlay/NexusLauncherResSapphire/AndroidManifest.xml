@@ -1,0 +1,11 @@
+<!--
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.google.android.apps.nexuslauncher.overlay.sapphire">
+    <application android:hasCode="false" />
+    <overlay
+        android:targetPackage="com.google.android.apps.nexuslauncher"
+        android:priority="700"
+        android:isStatic="true" />
+</manifest>

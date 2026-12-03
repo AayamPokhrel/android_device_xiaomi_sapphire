@@ -14,13 +14,6 @@
          during initialization when the setting is still null. -->
     <bool name="config_dozeAlwaysOnEnabled">false</bool>
 
-    <!-- Indicate whether to allow the device to suspend when the screen is off
-         due to the proximity sensor.  This resource should only be set to true
-         if the sensor HAL correctly handles the proximity sensor as a wake-up source.
-         Otherwise, the device may fail to wake out of suspend reliably.
-         The default is false. -->
-    <bool name="config_suspendWhenScreenOffDueToProximity">true</bool>
-
     <!-- When true use the linux /dev/input/event subsystem to detect the switch changes
          on the headphone/microphone jack. When false use the older uevent framework. -->
     <bool name="config_useDevInputEventForAudioJack">true</bool>
@@ -44,29 +37,17 @@
         <item>"/vendor/lib64/libllvm-qgl.so"</item>
     </string-array>
 
-    <!-- True if home app should be pinned via Pinner Service -->
-    <bool name="config_pinnerHomeApp">true</bool>
+    <!-- Default: 60 MB. Bytes that PinnerService will pin for Home app -->
+    <integer name="config_pinnerHomePinBytes">62914560</integer>
 
     <!-- Whether device supports double tap to wake -->
     <bool name="config_supportDoubleTapWake">true</bool>
 
-    <!-- Considering the fact that the system might have an incorrect estimation of the time to
-         full. Set a time margin to make the device fully charged before the target time arrives.
-         The unit is minutes and the default value is 30 minutes. If you find that it is not enough
-         to make the device to be fully charged at the target time, increase the value -->
-    <integer name="config_chargingControlTimeMargin">90</integer>
+    <!-- Whether the new Auto Selection Network UI should be shown -->
+    <bool name="config_enableNewAutoSelectNetworkUI">true</bool>
 
-    <!-- For a device that cannot bypass battery when charging stops (that is, the battery current
-         is 0mA when charging stops), the battery will gradually discharge. So we need to make it
-         recharge when the battery level is lower than a threshold. Set this so that the device
-         will be charged between (limit - val) and limit. -->
-    <integer name="config_chargingControlBatteryRechargeMargin">1</integer>
-
-    <!-- Path to fast charging status file to detect whether an oem fast charger is active -->
-    <string name="config_oemFastChargerStatusPath" translatable="false">/sys/class/qcom-battery/quick_charge_type</string>
-
-    <!-- Expected value from fast charging status file  -->
-    <string name="config_oemFastChargerStatusValue" translatable="false">3</string>
+    <!-- Number of physical SIM slots on the device -->
+    <integer name="config_num_physical_slots">2</integer>
 
      <!-- Doze: should the TYPE_PICK_UP_GESTURE sensor be used as a pulse signal. -->
      <bool name="config_dozePulsePickup">true</bool>

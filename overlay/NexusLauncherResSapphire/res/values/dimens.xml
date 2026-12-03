@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <dimen name="navigation_home_handle_width">150dp</dimen>
+    <dimen name="taskbar_stashed_small_screen">150dp</dimen>
+    <dimen name="taskbar_stashed_handle_height">4dp</dimen>
+    <dimen name="taskbar_nudge_pill_width">150dp</dimen>
+</resources>
