@@ -35,9 +35,6 @@ $(call inherit-product-if-exists, device/xiaomi/miuicamera-sapphire/device.mk)
 # Dolby
 $(call inherit-product, hardware/dolby/dolby.mk)
 
-# The extracted Codec2 manifest already declares Dolby's default1 store.
-DEVICE_MANIFEST_FILE := $(filter-out $(DOLBY_PATH)/configs/vintf/vendor.dolby.media.c2@1.0-service.xml,$(DEVICE_MANIFEST_FILE))
-
 # Disable omx
 TARGET_SUPPORTS_OMX_SERVICE := false
 
