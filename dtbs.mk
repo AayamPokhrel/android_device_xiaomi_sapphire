@@ -4,8 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# DTB/DTBO inputs for sapphire / sapphiren. The default uses the matching
-# reference kernel prebuilts; source builds remain available via BoardConfig.
+# DTB/DTBO inputs for sapphire / sapphiren, built from kernel/xiaomi/sapphire/devicetrees.
 #
 # Included by kernel.mk as both BOARD_CUSTOM_DTBIMG_MK and
 # BOARD_CUSTOM_DTBOIMG_MK.
@@ -13,23 +12,8 @@
 ifndef SAPPHIRE_DTBS_MK_INCLUDED
 SAPPHIRE_DTBS_MK_INCLUDED := true
 
-SAPPHIRE_DT_SRC := kernel/xiaomi/sapphire-devicetrees
+SAPPHIRE_DT_SRC := kernel/xiaomi/sapphire/devicetrees
 SAPPHIRE_DT_OUT := $(TARGET_OUT_INTERMEDIATES)/SAPPHIRE_DT_OBJ
-
-ifeq ($(SAPPHIRE_USE_REFERENCE_PREBUILT_KERNEL),true)
-
-SAPPHIRE_PREBUILT_DTB := $(SAPPHIRE_PREBUILT_KERNEL_DIR)/dtbs/dtb.img
-SAPPHIRE_PREBUILT_DTBO := $(SAPPHIRE_PREBUILT_KERNEL_DIR)/dtbs/dtbo.img
-
-$(INSTALLED_DTBIMAGE_TARGET): $(SAPPHIRE_PREBUILT_DTB)
-	$(hide) mkdir -p $(dir $@)
-	cp $< $@
-
-$(BOARD_PREBUILT_DTBOIMAGE): $(SAPPHIRE_PREBUILT_DTBO)
-	$(hide) mkdir -p $(dir $@)
-	cp $< $@
-
-else
 
 SAPPHIRE_DT_TOOLS := \
     $(HOST_OUT_EXECUTABLES)/dtc \
@@ -69,7 +53,5 @@ $(INSTALLED_DTBIMAGE_TARGET): $(SAPPHIRE_DT_OUT)/dtb.img
 $(BOARD_PREBUILT_DTBOIMAGE): $(SAPPHIRE_DT_OUT)/dtbo.img
 	$(hide) mkdir -p $(dir $@)
 	cp $< $@
-
-endif
 
 endif # SAPPHIRE_DTBS_MK_INCLUDED

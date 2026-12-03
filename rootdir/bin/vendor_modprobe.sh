@@ -6,27 +6,37 @@
 #=============================================================================
 
 dir=/vendor_dlkm/lib/modules
-[ -r "$dir/modules.load" ] || dir=/vendor/lib/modules
-[ -r "$dir/modules.load" ] || exit 1
+[ -d "$dir" ] || dir=/vendor/lib/modules
+[ -d "$dir" ] || exit 1
 
 audio=legacy
 [ "$(/vendor/bin/getprop ro.boot.audio)" != audioreach ] || audio=ar
-blocklist="$dir/modules.audio.$audio.blocklist"
 
 blocked=" "
-if [ -f "$blocklist" ]; then
+for bf in "$dir/modules.blocklist" "$dir/modules.audio.$audio.blocklist"; do
+	[ -f "$bf" ] || continue
 	while read -r directive module rest; do
 		[ "$directive" != blocklist ] || blocked="$blocked${module//-/_} "
-	done < "$blocklist" || exit 1
-fi
+	done < "$bf" || exit 1
+done
 
 set --
-while read -r module rest; do
-	case "$module" in ''|'#'*) continue ;; esac
-	name=${module%.ko}
-	case "$blocked" in *" ${name//-/_} "*) continue ;; esac
-	set -- "$@" "$module"
-done < "$dir/modules.load" || exit 1
+if [ -s "$dir/modules.load" ]; then
+	while read -r module rest; do
+		case "$module" in ''|'#'*) continue ;; esac
+		name=${module%.ko}
+		case "$blocked" in *" ${name//-/_} "*) continue ;; esac
+		set -- "$@" "$module"
+	done < "$dir/modules.load" || exit 1
+else
+	for f in "$dir"/*.ko; do
+		[ -e "$f" ] || continue
+		module=${f##*/}
+		name=${module%.ko}
+		case "$blocked" in *" ${name//-/_} "*) continue ;; esac
+		set -- "$@" "$module"
+	done
+fi
 
 if [ "$#" -gt 0 ] && ! /vendor/bin/modprobe -b -d "$dir" "$@"; then
 	/vendor/bin/setprop vendor.all.modules.ready 0

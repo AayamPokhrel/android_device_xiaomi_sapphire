@@ -46,6 +46,7 @@ TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_ABI2 :=
 TARGET_CPU_VARIANT := cortex-a73
+TARGET_CPU_VARIANT_RUNTIME := cortex-a73
 
 TARGET_2ND_ARCH := arm
 TARGET_2ND_ARCH_VARIANT := armv8-a
@@ -64,7 +65,6 @@ AUDIO_FEATURE_ENABLED_GKI := true
 AUDIO_FEATURE_ENABLED_HW_ACCELERATED_EFFECTS := false
 AUDIO_FEATURE_ENABLED_INSTANCE_ID := true
 AUDIO_FEATURE_ENABLED_AGM_HIDL := true
-AUDIO_FEATURE_ENABLED_LSM_HIDL := true
 AUDIO_FEATURE_ENABLED_PAL_HIDL := true
 AUDIO_FEATURE_ENABLED_PROXY_DEVICE := true
 AUDIO_FEATURE_ENABLED_LSM_HIDL := false
@@ -80,17 +80,13 @@ TARGET_NO_BOOTLOADER := true
 
 # Camera
 TARGET_CAMERA_OVERRIDE_FORMAT_FROM_RESERVED := true
-MALLOC_SVELTE := true
-MALLOC_SVELTE_FOR_LIBC32 := true
 
 # Display
-# Xiaomi's gralloc handle carries reserved_size after gpuaddr (23 ints, 2 fds).
-SOONG_CONFIG_NAMESPACES += qcomDisplayVars
-SOONG_CONFIG_qcomDisplayVars += target_panel_dimension_multiplier
-SOONG_CONFIG_qcomDisplayVars_target_panel_dimension_multiplier := 10
-TARGET_SCREEN_DENSITY := 437
+TARGET_SCREEN_DENSITY := 440
+TARGET_HAS_WIDE_COLOR_DISPLAY := true
+TARGET_HAS_HDR_DISPLAY := false
 
-# DTB/DTBO (built from source via kernel/xiaomi/sapphire-devicetrees)
+# DTB/DTBO (built from source via kernel/xiaomi/sapphire/devicetrees)
 BOARD_USES_DT := true
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_KERNEL_SEPARATED_DTBO := true
@@ -135,27 +131,6 @@ BOARD_KERNEL_CMDLINE := \
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_KERNEL_VERSION := 5.15
-# Keep the known-working kernel, modules, and DTB/DTBO in one matching set.
-SAPPHIRE_USE_REFERENCE_PREBUILT_KERNEL ?= true
-SAPPHIRE_PREBUILT_KERNEL_DIR := $(DEVICE_PATH)/prebuilt/kernel
-
-ifeq ($(SAPPHIRE_USE_REFERENCE_PREBUILT_KERNEL),true)
-TARGET_PREBUILT_KERNEL := $(SAPPHIRE_PREBUILT_KERNEL_DIR)/kernel
-TARGET_PREBUILT_KERNEL_HEADERS := $(SAPPHIRE_PREBUILT_KERNEL_DIR)/kernel-headers.tar.gz
-TARGET_FORCE_PREBUILT_KERNEL := true
-# Keep DTB/DTBO on the matching prebuilt path too. The custom DT rules only
-# run when the kernel itself is built from source.
-BOARD_PREBUILT_DTBIMAGE_DIR := $(SAPPHIRE_PREBUILT_KERNEL_DIR)/dtbs
-BOARD_PREBUILT_DTBOIMAGE := $(SAPPHIRE_PREBUILT_KERNEL_DIR)/dtbs/dtbo.img
-TARGET_KERNEL_SOURCE := kernel/xiaomi/sapphire
-TARGET_KERNEL_CONFIG := vendor/sapphire_defconfig
-TARGET_KERNEL_EXT_MODULE_ROOT :=
-TARGET_KERNEL_EXT_MODULES :=
-TARGET_MODULE_ALIASES :=
-else
-TARGET_PREBUILT_KERNEL :=
-TARGET_PREBUILT_KERNEL_HEADERS :=
-TARGET_FORCE_PREBUILT_KERNEL :=
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sapphire
 TARGET_KERNEL_CONFIG := vendor/sapphire_defconfig
 TARGET_KERNEL_CLANG_VERSION := r596125
@@ -163,8 +138,8 @@ TARGET_KERNEL_ADDITIONAL_FLAGS := \
     BOARD_PLATFORM=bengal \
     KCFLAGS="-D__ANDROID_COMMON_KERNEL__ -Wno-error=strict-prototypes -Wno-error=implicit-int -Wno-error=enum-conversion -Wno-error=implicit-enum-enum-cast -Wno-error=shift-count-overflow -Wno-error=constant-conversion -Wno-error=uninitialized"
 
-# Kernel - external modules (kernel/xiaomi/sapphire-modules)
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sapphire-modules
+# Kernel - external modules (kernel/xiaomi/sapphire/ext-modules)
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sapphire/ext-modules
 TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/mmrm-driver \
     qcom/opensource/securemsm-kernel \
@@ -201,32 +176,19 @@ TARGET_KERNEL_EXT_MODULES := \
     xiaomi/opensource/xm_smart_chg
 
 TARGET_MODULE_ALIASES := wlan.ko:qca_cld3_wlan.ko
-endif
 
 # Kernel - module lists
 SYSTEM_KERNEL_MODULES := $(strip $(shell cat $(DEVICE_PATH)/modules/system_dlkm/modules.load))
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(SYSTEM_KERNEL_MODULES)
 BOARD_SYSTEM_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules/system_dlkm/modules.blocklist
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/vendor_dlkm/modules.load))
+# Auto-load all built vendor_dlkm modules in vendor_modprobe.sh (filtered by blocklist).
+BOARD_VENDOR_KERNEL_MODULES_LOAD :=
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules/vendor_dlkm/modules.blocklist
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/vendor_ramdisk/modules.load))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules/vendor_ramdisk/modules.blocklist
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/vendor_ramdisk/modules.load.recovery))
 
-ifeq ($(SAPPHIRE_USE_REFERENCE_PREBUILT_KERNEL),true)
-BOARD_VENDOR_KERNEL_MODULES := $(addprefix $(SAPPHIRE_PREBUILT_KERNEL_DIR)/vendor_dlkm/,$(BOARD_VENDOR_KERNEL_MODULES_LOAD))
-SAPPHIRE_RAMDISK_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(foreach m,$(SAPPHIRE_RAMDISK_MODULES),$(if $(wildcard $(SAPPHIRE_PREBUILT_KERNEL_DIR)/vendor_ramdisk/$(m)),$(SAPPHIRE_PREBUILT_KERNEL_DIR)/vendor_ramdisk/$(m),$(SAPPHIRE_PREBUILT_KERNEL_DIR)/vendor_dlkm/$(m)))
-BOARD_SYSTEM_KERNEL_MODULES := $(addprefix $(SAPPHIRE_PREBUILT_KERNEL_DIR)/system_dlkm/,$(SYSTEM_KERNEL_MODULES))
-endif
-
 BOOT_KERNEL_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
-
-# Lineage Health
-TARGET_HEALTH_CHARGING_CONTROL_CHARGING_PATH := /sys/class/qcom-battery/input_suspend
-TARGET_HEALTH_CHARGING_CONTROL_CHARGING_ENABLED := 0
-TARGET_HEALTH_CHARGING_CONTROL_CHARGING_DISABLED := 1
-TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_BYPASS := false
 
 # Media
 TARGET_USES_ION := true
@@ -263,7 +225,7 @@ TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 TARGET_COPY_OUT_VENDOR := vendor
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 
--include vendor/lineage/config/BoardConfigReservedSize.mk
+-include vendor/clover/config/BoardConfigReservedSize.mk
 
 # Platform
 BOARD_USES_QCOM_HARDWARE := true
