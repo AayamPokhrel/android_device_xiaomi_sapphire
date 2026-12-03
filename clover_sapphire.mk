@@ -8,12 +8,12 @@
 include vendor/lineage-priv/keys/keys.mk
 
 # Extra flags
-TARGET_SUPPORTS_OMX_SERVICE := true
 PRODUCT_PACKAGES_REMOVE += \
     Aperture
 
 CLOVER_MAINTAINER := AayamPokhrel
 WITH_GMS := true
+WITH_ADB_INSECURE := true
 
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
