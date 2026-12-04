@@ -230,10 +230,10 @@ echo $sched_rt_runtime_us > /proc/sys/kernel/sched_rt_runtime_us
 echo 0 > /sys/devices/system/cpu/cpu0/core_ctl/enable
 # Core control parameters for gold
 echo 2 > /sys/devices/system/cpu/cpu4/core_ctl/min_cpus
-echo 60 > /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres
-echo 40 > /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres
-echo 100 > /sys/devices/system/cpu/cpu4/core_ctl/offline_delay_ms
-echo 4 > /sys/devices/system/cpu/cpu4/core_ctl/task_thres
+echo 40 > /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres
+echo 20 > /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres
+echo 250 > /sys/devices/system/cpu/cpu4/core_ctl/offline_delay_ms
+echo 3 > /sys/devices/system/cpu/cpu4/core_ctl/task_thres
 
 # Controls how many more tasks should be eligible to run on gold CPUs
 # w.r.t number of gold CPUs available to trigger assist (max number of
@@ -246,10 +246,10 @@ echo 4 > /sys/devices/system/cpu/cpu4/core_ctl/task_thres
 #echo 1 > /sys/devices/system/cpu/cpu7/core_ctl/nr_prev_assist_thresh
 
 # Setting b.L scheduler parameters
-echo 65 > /proc/sys/walt/sched_downmigrate
-echo 71 > /proc/sys/walt/sched_upmigrate
-echo 100 > /proc/sys/walt/sched_group_upmigrate
-echo 85 > /proc/sys/walt/sched_group_downmigrate
+echo 45 > /proc/sys/walt/sched_downmigrate
+echo 60 > /proc/sys/walt/sched_upmigrate
+echo 90 > /proc/sys/walt/sched_group_upmigrate
+echo 75 > /proc/sys/walt/sched_group_downmigrate
 echo 1 > /proc/sys/walt/sched_walt_rotate_big_tasks
 echo 400000000 > /proc/sys/walt/sched_coloc_downmigrate_ns
 echo 39000000 39000000 39000000 39000000 39000000 39000000 39000000 39000000 > /proc/sys/walt/sched_coloc_busy_hyst_cpu_ns
@@ -277,7 +277,7 @@ echo $silver_early_upmigrate $gold_early_upmigrate > /proc/sys/walt/sched_early_
 
 # set the threshold for low latency task boost feature which prioritize
 # binder activity tasks
-echo 325 > /proc/sys/walt/walt_low_latency_task_threshold
+echo 200 > /proc/sys/walt/walt_low_latency_task_threshold
 
 # cpuset parameters
 echo 0-3 > /dev/cpuset/background/cpus
@@ -291,28 +291,28 @@ echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
 
 # configure governor settings for silver cluster
 echo "walt" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
+echo 3000 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
 echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us
-echo 1516800 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
-echo 691200 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+echo 1804800 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
+echo 940800 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
 echo 1 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
-echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
+echo 1190400 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
 
 # configure input boost settings
-echo 1190000 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
-echo 120 > /proc/sys/walt/input_boost/input_boost_ms
+echo 1516800 0 0 0 1766400 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
+echo 150 > /proc/sys/walt/input_boost/input_boost_ms
 
-echo 1516800 0 0 0 2208000 0 0 0 > /proc/sys/walt/input_boost/powerkey_input_boost_freq
+echo 1804800 0 0 0 2400000 0 0 0 > /proc/sys/walt/input_boost/powerkey_input_boost_freq
 echo 400 > /proc/sys/walt/input_boost/powerkey_input_boost_ms
 
 # configure governor settings for gold cluster
 echo "walt" > /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
-echo 0 > /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us
+echo 3000 > /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us
 echo 0 > /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us
-echo 1344000 > /sys/devices/system/cpu/cpufreq/policy4/walt/hispeed_freq
+echo 2208000 > /sys/devices/system/cpu/cpufreq/policy4/walt/hispeed_freq
 echo 1056000 > /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
 echo 1 > /sys/devices/system/cpu/cpufreq/policy4/walt/pl
-echo 0 > /sys/devices/system/cpu/cpufreq/policy4/walt/rtg_boost_freq
+echo 1766400 > /sys/devices/system/cpu/cpufreq/policy4/walt/rtg_boost_freq
 
 # cpuset parameters
 echo 0-2 > /dev/cpuset/background/cpus
