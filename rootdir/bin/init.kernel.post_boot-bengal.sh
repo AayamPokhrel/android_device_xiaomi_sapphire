@@ -60,7 +60,7 @@ function configure_zram_parameters() {
         let zRamSizeMB=4096
     fi
 
-    if [ "$low_ram" == "true" ]; then
+    if [ -f /sys/block/zram0/comp_algorithm ]; then
         echo lz4 > /sys/block/zram0/comp_algorithm
     fi
 
@@ -138,8 +138,16 @@ function configure_memory_parameters() {
     # Set allocstall_threshold to 0 for all targets.
     #
 
-    # Set swappiness to 100 for all targets
-    echo 100 > /proc/sys/vm/swappiness
+    # Favor keeping hot UI/app pages slightly longer while MGLRU reclaims smoothly
+    echo 80 > /proc/sys/vm/swappiness
+
+    if [ -f /sys/kernel/mm/lru_gen/enabled ]; then
+        echo y > /sys/kernel/mm/lru_gen/enabled
+    fi
+
+    if [ -f /proc/sys/vm/watermark_scale_factor ]; then
+        echo 30 > /proc/sys/vm/watermark_scale_factor
+    fi
 
     # Disable wsf for all targets beacause we are using efk.
     # wsf Range : 1..1000 So set to bare minimum value 1.
