@@ -38,9 +38,12 @@ ro.vendor.qti.va_aosp.support=1
 
 # HWUI / SurfaceFlinger
 debug.sf.enable_hwc_vds=0
+debug.sf.enable_layer_caching=true
 debug.sf.latch_unsignaled=1
 debug.hwui.skia_atrace_enabled=false
 debug.hwui.skip_eglmanager_telemetry=true
+debug.hwui.use_hint_manager=true
+debug.hwui.target_cpu_time_percent=70
 
 # LMKD
 ro.lmk.use_minfree_levels=false
