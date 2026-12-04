@@ -7,10 +7,6 @@
 # Sign build
 include vendor/lineage-priv/keys/keys.mk
 
-# Extra flags
-PRODUCT_PACKAGES_REMOVE += \
-    Aperture
-
 CLOVER_MAINTAINER := AayamPokhrel
 WITH_GMS := true
 WITH_ADB_INSECURE := true
