@@ -343,6 +343,12 @@ do
 	echo 2092000 > $ddrbw/max_freq
 done
 
+# Configure Adreno KGSL responsiveness
+if [ -d /sys/class/kgsl/kgsl-3d0 ]; then
+	echo 120 > /sys/class/kgsl/kgsl-3d0/idle_timer
+	echo 0 > /sys/class/kgsl/kgsl-3d0/bus_split
+fi
+
 echo s2idle > /sys/power/mem_sleep
 echo N > /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
 
