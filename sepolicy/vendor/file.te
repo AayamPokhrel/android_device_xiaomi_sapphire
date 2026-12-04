@@ -33,3 +33,6 @@ type vendor_sysfs_microdump, fs_type, sysfs_type;
 type vendor_sysfs_sndcard, fs_type, sysfs_type;
 type vendor_sysfs_boot_cdsp, fs_type, sysfs_type;
 type vendor_sysfs_boot_cvp, fs_type, sysfs_type;
+
+# DPM
+type vendor_dpm_vndr_data_file, file_type, data_file_type;

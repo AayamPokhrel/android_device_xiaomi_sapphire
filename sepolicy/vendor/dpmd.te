@@ -1,3 +1,43 @@
+# Legacy vendor_dpmd rules
 allow vendor_dpmd vendor_hal_diaghal_service:service_manager find;
 allow vendor_dpmd vendor_nwmgr_service:service_manager add;
 binder_call(vendor_dpmd, vendor_cnd)
+
+# Vendor dpmd daemon (/vendor/bin/vendor.dpmd)
+type vendor_dpmd_vndr, domain;
+type vendor_dpmd_vndr_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_dpmd_vndr)
+net_domain(vendor_dpmd_vndr)
+use_netutils(vendor_dpmd_vndr)
+hwbinder_use(vendor_dpmd_vndr)
+vndbinder_use(vendor_dpmd_vndr)
+wakelock_use(vendor_dpmd_vndr)
+
+get_prop(vendor_dpmd_vndr, hwservicemanager_prop)
+set_prop(vendor_dpmd_vndr, vendor_persist_dpm_prop)
+
+r_dir_file(vendor_dpmd_vndr, vendor_sysfs_data)
+r_dir_file(vendor_dpmd_vndr, proc_net)
+
+allow vendor_dpmd_vndr vendor_dpm_vndr_data_file:dir create_dir_perms;
+allow vendor_dpmd_vndr vendor_dpm_vndr_data_file:file create_file_perms;
+
+allow vendor_dpmd_vndr vendor_hal_dpmqmi_hwservice:hwservice_manager find;
+binder_call(vendor_dpmd_vndr, vendor_hal_dpmQmiMgr)
+binder_call(vendor_hal_dpmQmiMgr, vendor_dpmd_vndr)
+
+add_service(vendor_dpmd_vndr, vendor_nwmgr_service)
+binder_call(vendor_dpmd_vndr, vendor_cnd)
+
+allow vendor_dpmd_vndr self:capability { setuid net_raw net_admin kill };
+allow vendor_dpmd_vndr self:capability2 wake_alarm;
+allow vendor_dpmd_vndr self:netlink_netfilter_socket create_socket_perms_no_ioctl;
+allow vendor_dpmd_vndr netutils_wrapper:process sigkill;
+dontaudit vendor_dpmd_vndr self:capability sys_module;
+
+userdebug_or_eng(`
+    diag_use(vendor_dpmd_vndr)
+    hal_client_domain(vendor_dpmd_vndr, vendor_hal_diaghal)
+    hal_client_domain(vendor_dpmd_vndr, hal_allocator)
+')

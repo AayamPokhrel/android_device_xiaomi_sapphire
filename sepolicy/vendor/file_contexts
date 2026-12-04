@@ -93,6 +93,8 @@
 /(vendor|system/vendor)/bin/qsap_qapeservice           u:object_r:vendor_qsap_qapeservice_exec:s0
 /(vendor|system/vendor)/bin/battery_stats              u:object_r:vendor_battery_stats_exec:s0
 /(vendor|system/vendor)/bin/thermal-engine-v2          u:object_r:vendor_thermal-engine_exec:s0
+/(vendor|system/vendor)/bin/vendor\.dpmd                u:object_r:vendor_dpmd_vndr_exec:s0
+/data/vendor/dpm_vndr(/.*)?                            u:object_r:vendor_dpm_vndr_data_file:s0
 
 # Device nodes
 /dev/xiaomi-touch                                      u:object_r:touchfeature_device:s0
