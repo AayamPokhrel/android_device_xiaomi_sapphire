@@ -136,6 +136,7 @@ TARGET_KERNEL_CONFIG := vendor/sapphire_defconfig
 TARGET_KERNEL_CLANG_VERSION := r596125
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
     BOARD_PLATFORM=bengal \
+    LOCALVERSION= \
     KCFLAGS="-D__ANDROID_COMMON_KERNEL__ -Wno-error=strict-prototypes -Wno-error=implicit-int -Wno-error=enum-conversion -Wno-error=implicit-enum-enum-cast -Wno-error=shift-count-overflow -Wno-error=constant-conversion -Wno-error=uninitialized"
 
 # Kernel - external modules (kernel/xiaomi/sapphire/ext-modules)
