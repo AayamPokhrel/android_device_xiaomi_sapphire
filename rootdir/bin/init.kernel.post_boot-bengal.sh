@@ -333,13 +333,13 @@ for ddrbw in $bus_dcvs/DDR/*bwmon-ddr
 do
 	echo "762 2086 2929 3879 5931 6881 7980" > $ddrbw/mbps_zones
 	echo 4 > $ddrbw/sample_ms
-	echo 85 > $ddrbw/io_percent
+	echo 60 > $ddrbw/io_percent
 	echo 20 > $ddrbw/hist_memory
-	echo 0 > $ddrbw/hyst_length
-	echo 80 > $ddrbw/down_thres
+	echo 2 > $ddrbw/hyst_length
+	echo 60 > $ddrbw/down_thres
 	echo 0 > $ddrbw/guard_band_mbps
-	echo 250 > $ddrbw/up_scale
-	echo 1600 > $ddrbw/idle_mbps
+	echo 300 > $ddrbw/up_scale
+	echo 2086 > $ddrbw/idle_mbps
 	echo 2092000 > $ddrbw/max_freq
 done
 
