@@ -299,6 +299,10 @@ ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
 ro.opengles.version=196610
 
+# Fingerprint
+persist.vendor.fingerprint.type=udfps_optical
+persist.vendor.fingerprint.sensor_location=540|2109|105
+
 # Keystore
 ro.hardware.keystore_desede=true
 
