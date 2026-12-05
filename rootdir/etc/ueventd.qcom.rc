@@ -578,6 +578,7 @@ subsystem mi_display
 
 # Battery
 /sys/class/qcom-battery                                 input_suspend                   0660    system  system
+/sys/class/qcom-battery                                 restrict_chg                    0660    system  system
 
 # hdmi cec hal
 /dev/cec*                                            0660    system  system
