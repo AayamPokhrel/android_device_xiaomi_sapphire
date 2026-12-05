@@ -1,8 +1,12 @@
+# Camera
+camera.sensor.                 u:object_r:vendor_camera_sensor_prop:s0
+persist.camera.                u:object_r:vendor_camera_sensor_prop:s0
+
 # Fingerprint
 gf.debug.                      u:object_r:vendor_fp_prop:s0
 
-# GLobal
-ro.build.flavor                u:object_r:build_prop:s0
+# Boot / Hardware config
+ro.boot.hwc                    u:object_r:exported_default_prop:s0
 
 # MIUI
 ro.cust.test                   u:object_r:exported_system_prop:s0
@@ -11,3 +15,4 @@ ro.fota.oem                    u:object_r:exported_system_prop:s0
 # WiFi
 ro.wlan.bdf                    u:object_r:vendor_public_vendor_default_prop:s0
 ro.wlan.chip                   u:object_r:vendor_public_vendor_default_prop:s0
+ro.ril.oem.wifimac             u:object_r:vendor_wifimac_prop:s0

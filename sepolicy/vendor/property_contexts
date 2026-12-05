@@ -1,7 +1,18 @@
 # Display
-ro.vendor.smart_dfps.enable              u:object_r:vendor_displayfeature_prop:s0
+persist.vendor.df.extcolor.proc          u:object_r:vendor_displayfeature_prop:s0 exact string
+persist.vendor.dfps.level                u:object_r:vendor_displayfeature_prop:s0 exact string
+persist.vendor.max.brightness            u:object_r:vendor_displayfeature_prop:s0 exact string
+persist.vendor.power.dfps.level          u:object_r:vendor_displayfeature_prop:s0 exact string
+ro.vendor.eyecare.level                  u:object_r:vendor_displayfeature_prop:s0 exact string
+ro.vendor.eyecare.threshold              u:object_r:vendor_displayfeature_prop:s0 exact string
+ro.vendor.hist.threshold                 u:object_r:vendor_displayfeature_prop:s0 exact string
+ro.vendor.histogram.enable               u:object_r:vendor_displayfeature_prop:s0 exact bool
+ro.vendor.smart_dfps.enable              u:object_r:vendor_displayfeature_prop:s0 exact bool
+ro.vendor.xiaomi.bl.poll                 u:object_r:vendor_displayfeature_prop:s0 exact bool
+vendor.displayfeature.entry.enable       u:object_r:vendor_displayfeature_prop:s0 exact string
 
 # Fingerprint
+persist.vendor.fingerprint.              u:object_r:vendor_fp_prop:s0
 persist.vendor.fpc.                      u:object_r:vendor_fp_prop:s0
 persist.vendor.goodix.                   u:object_r:vendor_fp_prop:s0
 persist.vendor.sys.fp.                   u:object_r:vendor_fp_prop:s0
@@ -16,5 +27,10 @@ vendor.sys.fp.                           u:object_r:vendor_fp_prop:s0
 # Radio
 ro.vendor.ril.svlte1x  u:object_r:vendor_radio_prop:s0
 ro.vendor.ril.svdo  u:object_r:vendor_radio_prop:s0
-vendor.all.modules.ready u:object_r:vendor_sapphire_modules_ready_prop:s0 exact bool
-persist.vendor.nfc.streset u:object_r:vendor_sapphire_streset_prop:s0 exact string
+ro.vendor.oem.sno   u:object_r:vendor_sno_prop:s0 exact string
+ro.vendor.oem.psno  u:object_r:vendor_sno_prop:s0 exact string
+
+vendor.all.modules.ready       u:object_r:vendor_sapphire_modules_ready_prop:s0 exact bool
+vendor.sys.thermal.data.path   u:object_r:vendor_sapphire_thermal_path_prop:s0 exact string
+persist.vendor.nfc.streset     u:object_r:vendor_sapphire_streset_prop:s0 exact string
+vendor.camera.sensor.          u:object_r:vendor_sapphire_camera_prop:s0

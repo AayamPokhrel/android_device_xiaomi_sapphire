@@ -5,6 +5,5 @@ allow stflashtool nfc_device:chr_file rw_file_perms;
 allowxperm stflashtool nfc_device:chr_file ioctl { 0xea01-0xea03 0xea05 0xea07-0xea09 0xea11-0xea13 };
 r_dir_file(stflashtool, vendor_firmware_file)
 r_dir_file(stflashtool, vendor_sysfs_soc)
-get_prop(stflashtool, nfc_prop)
 set_prop(stflashtool, vendor_sapphire_streset_prop)
 get_prop(hal_nfc_default, vendor_sapphire_streset_prop)

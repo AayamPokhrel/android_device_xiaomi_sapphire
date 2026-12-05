@@ -1,1 +1,21 @@
 allow hal_audio_default debugfs:dir r_dir_perms;
+allow hal_audio_default self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow hal_audio_default hal_audio_hwservice:hwservice_manager find;
+allow hal_audio_default vendor_agm_hwservice:hwservice_manager { add find };
+allow hal_audio_client vendor_agm_hwservice:hwservice_manager find;
+allow hal_audio_default {
+    dmabuf_system_heap_device
+    vendor_dmabuf_system_uncached_heap_device
+}:chr_file r_file_perms;
+allow hal_audio_default vendor_agm_device:chr_file rw_file_perms;
+allow hal_audio_default vendor_sysfs_sndcard:file rw_file_perms;
+binder_call(hal_audio_default, vendor_agmservice_qti)
+allow hal_audio_default vendor_agmservice_qti:fd use;
+
+# Audio PAL/AGM/ACDB properties, persist calibration, and suspend
+set_prop(hal_audio_default, vendor_audio_prop)
+get_prop(hal_audio_default, vendor_pd_locater_dbg_prop)
+allow hal_audio_default vendor_persist_audio_file:dir rw_dir_perms;
+allow hal_audio_default vendor_persist_audio_file:file { create rw_file_perms };
+allow hal_audio_default mnt_vendor_file:dir r_dir_perms;
+allow hal_audio_default system_suspend_hwservice:hwservice_manager find;

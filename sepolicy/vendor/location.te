@@ -1,0 +1,6 @@
+vndbinder_use(vendor_location)
+allow vendor_location vendor_xtra_service:service_manager { add find };
+allow vendor_location vendor_qtrsdkservice_service:service_manager find;
+binder_call(vendor_location, vendor_location)
+binder_call(vendor_location, vendor_qcc_trd)
+binder_call(vendor_qcc_trd, vendor_location)

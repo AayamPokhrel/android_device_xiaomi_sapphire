@@ -1,9 +1,12 @@
+# Display
+type vendor_displayfeature_device, dev_type;
+
 # Fingerprint
 type vendor_fingerprint_device, dev_type;
 
-# IR
-type lirc_device, dev_type;
-
+# QCOM DMA-BUF heaps
+type vendor_dmabuf_qseecom_heap_device, dmabuf_heap_device_type, dev_type;
+type vendor_dmabuf_qseecom_ta_heap_device, dmabuf_heap_device_type, dev_type;
 type vendor_dmabuf_secure_cdsp_heap_device, dmabuf_heap_device_type, dev_type;
 type vendor_dmabuf_system_heap_device, dmabuf_heap_device_type, dev_type;
 type vendor_dmabuf_system_uncached_heap_device, dmabuf_heap_device_type, dev_type;
@@ -11,3 +14,9 @@ type vendor_dmabuf_secure_pixel, dmabuf_heap_device_type, dev_type;
 type vendor_dmabuf_display_heap_device, dmabuf_heap_device_type, dev_type;
 type vendor_membuf_dev, dev_type;
 type vendor_sapphire_display_vm_device, dev_type;
+
+# Touch
+type touchfeature_device, dev_type;
+
+# Audio AGM
+type vendor_agm_device, dev_type;

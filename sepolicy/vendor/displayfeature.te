@@ -1,0 +1,50 @@
+# The legacy daemon publishes DisplayFeatureControl on /dev/vndbinder and
+# forwards display requests to the Xiaomi HIDL service.
+type vendor_displayfeature, domain;
+type vendor_displayfeature_exec, exec_type, vendor_file_type, file_type;
+type vendor_displayfeature_control_service, vndservice_manager_type;
+
+init_daemon_domain(vendor_displayfeature)
+vndbinder_use(vendor_displayfeature)
+hwbinder_use(vendor_displayfeature)
+add_service(vendor_displayfeature, vendor_displayfeature_control_service)
+get_prop(vendor_displayfeature, vendor_displayfeature_prop)
+
+hal_attribute(xiaomi_displayfeature)
+type vendor_hal_displayfeature_xiaomi_hwservice, hwservice_manager_type, protected_hwservice;
+type vendor_hal_displayfeature_xiaomi_default, domain;
+type vendor_hal_displayfeature_xiaomi_default_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_hal_displayfeature_xiaomi_default)
+hal_server_domain(vendor_hal_displayfeature_xiaomi_default, hal_xiaomi_displayfeature)
+hwbinder_use(vendor_hal_displayfeature_xiaomi_default)
+vndbinder_use(vendor_hal_displayfeature_xiaomi_default)
+hal_attribute_hwservice(hal_xiaomi_displayfeature, vendor_hal_displayfeature_xiaomi_hwservice)
+binder_call(hal_xiaomi_displayfeature_client, hal_xiaomi_displayfeature_server)
+# IDisplayFeature supports notifying registered clients of display changes.
+binder_call(hal_xiaomi_displayfeature_server, hal_xiaomi_displayfeature_client)
+
+hal_client_domain(vendor_displayfeature, hal_xiaomi_displayfeature)
+hal_client_domain(system_server, hal_xiaomi_displayfeature)
+hal_client_domain(system_app, hal_xiaomi_displayfeature)
+hal_client_domain(surfaceflinger, hal_xiaomi_displayfeature)
+hal_client_domain(hal_graphics_composer_default, hal_xiaomi_displayfeature)
+
+# displayfeature.default.so uses DisplayConfig, post-processing, display color,
+# display.qservice and the framework sensor event queue.
+hal_client_domain(vendor_hal_displayfeature_xiaomi_default, hal_graphics_composer)
+hal_client_domain(vendor_hal_displayfeature_xiaomi_default, vendor_hal_display_color)
+hal_client_domain(vendor_hal_displayfeature_xiaomi_default, vendor_hal_display_postproc)
+allow vendor_hal_displayfeature_xiaomi_default vendor_qdisplay_service:service_manager find;
+unix_socket_connect(vendor_hal_displayfeature_xiaomi_default, vendor_pps, hal_graphics_composer_default)
+allow vendor_hal_displayfeature_xiaomi_default fwk_sensor_hwservice:hwservice_manager find;
+
+allow vendor_hal_displayfeature_xiaomi_default vendor_displayfeature_device:chr_file { getattr open read write ioctl };
+allow vendor_hal_displayfeature_xiaomi_default vendor_sysfs_displayfeature:file rw_file_perms;
+r_dir_file(vendor_hal_displayfeature_xiaomi_default, vendor_sysfs_graphics)
+r_dir_file(vendor_hal_displayfeature_xiaomi_default, sysfs_thermal)
+allow vendor_hal_displayfeature_xiaomi_default vendor_display_vendor_data_file:dir rw_dir_perms;
+allow vendor_hal_displayfeature_xiaomi_default vendor_display_vendor_data_file:file create_file_perms;
+get_prop(vendor_hal_displayfeature_xiaomi_default, vendor_display_prop)
+set_prop(vendor_hal_displayfeature_xiaomi_default, vendor_displayfeature_prop)
+get_prop(hal_graphics_composer_default, vendor_displayfeature_prop)

@@ -1,0 +1,48 @@
+# Minimal daemon domains for QTI vendor services absent in legacy-um
+hal_attribute(txpwr_qti)
+type vendor_qms, domain;
+type vendor_qms_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_qms)
+hal_server_domain(vendor_qms, hal_txpwr_qti)
+hal_attribute_service(hal_txpwr_qti, vendor_hal_txpwr_service)
+binder_use(vendor_qms)
+vndbinder_use(vendor_qms)
+allow vendor_qms self:{ qipcrtr_socket netlink_generic_socket } create_socket_perms_no_ioctl;
+add_service(vendor_qms, vendor_qms_service)
+
+type vendor_qccvendor, domain;
+type vendor_qccvendor_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_qccvendor)
+hwbinder_use(vendor_qccvendor)
+vndbinder_use(vendor_qccvendor)
+get_prop(vendor_qccvendor, hwservicemanager_prop)
+allow vendor_qccvendor self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow vendor_qccvendor vendor_qcc_trd_data_file:dir create_dir_perms;
+allow vendor_qccvendor vendor_qcc_trd_data_file:file create_file_perms;
+allow vendor_qccvendor vendor_firmware_file:dir r_dir_perms;
+allow vendor_qccvendor vendor_firmware_file:file r_file_perms;
+set_prop(vendor_qccvendor, vendor_qcc_prop)
+hal_server_domain(vendor_qccvendor, vendor_hal_qccvndhal)
+add_service(vendor_qccvendor, vendor_qtrsdkservice_service)
+binder_call(vendor_qccvendor, vendor_location)
+binder_call(vendor_location, vendor_qccvendor)
+binder_call(vendor_qccvendor, vendor_qcc_trd)
+binder_call(vendor_qcc_trd, vendor_qccvendor)
+binder_call(vendor_qccvendor, vendor_qms)
+binder_call(vendor_qms, vendor_qccvendor)
+allow vendor_qms vendor_qtrsdkservice_service:service_manager find;
+binder_call(vendor_qccvendor, vendor_battery_stats)
+binder_call(vendor_battery_stats, vendor_qccvendor)
+allow vendor_battery_stats vendor_qtrsdkservice_service:service_manager find;
+
+type vendor_qsap_qapeservice, domain;
+type vendor_qsap_qapeservice_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_qsap_qapeservice)
+
+type vendor_battery_stats, domain;
+type vendor_battery_stats_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_battery_stats)
+allow vendor_battery_stats vendor_sysfs_battery_supply:dir r_dir_perms;
+allow vendor_battery_stats vendor_sysfs_battery_supply:{file lnk_file} r_file_perms;
+allow vendor_battery_stats vendor_sysfs_usb_supply:dir r_dir_perms;
+allow vendor_battery_stats vendor_sysfs_usb_supply:{file lnk_file} r_file_perms;

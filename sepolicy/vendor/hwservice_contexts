@@ -1,3 +1,6 @@
+# Display
+vendor.xiaomi.hardware.displayfeature::IDisplayFeature u:object_r:vendor_hal_displayfeature_xiaomi_hwservice:s0
+
 # Fingerprint
 com.fingerprints.extension::IFingerprintNavigation                                       u:object_r:hal_fingerprint_hwservice:s0
 com.fingerprints.extension::IFingerprintSensorTest                                       u:object_r:hal_fingerprint_hwservice:s0
@@ -8,3 +11,9 @@ vendor.goodix.hardware.biometrics.fingerprint::IGoodixFingerprintDaemon         
 vendor.goodix.hardware.biometrics.fingerprint::IGoodixFingerprintDaemonExt               u:object_r:hal_fingerprint_hwservice:s0
 vendor.xiaomi.hardware.fingerprintextension::IXiaomiFingerprint               u:object_r:hal_fingerprint_hwservice:s0
 vendor.xiaomi.hardware.fx.tunnel::IMiFxTunnel                                 u:object_r:hal_fingerprint_hwservice:s0
+
+# Audio / Touch
+vendor.qti.hardware.ListenSoundModel::IListenSoundModel                        u:object_r:hal_audio_hwservice:s0
+vendor.qti.hardware.pal::IPAL                                                  u:object_r:hal_audio_hwservice:s0
+vendor.qti.hardware.AGMIPC::IAGM                                               u:object_r:vendor_agm_hwservice:s0
+vendor.xiaomi.hw.touchfeature::ITouchFeature                                   u:object_r:vendor_hal_touchfeature_hwservice:s0

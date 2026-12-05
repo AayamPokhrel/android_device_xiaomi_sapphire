@@ -1,0 +1,4 @@
+# Allow audioadsprpcd (audio_pd) to allocate from system DMA-BUF heap
+allow vendor_audioadsprpcd dmabuf_system_heap_device:chr_file r_file_perms;
+allow vendor_audioadsprpcd vendor_dmabuf_system_heap_device:chr_file r_file_perms;
+allow vendor_audioadsprpcd vendor_dmabuf_system_uncached_heap_device:chr_file r_file_perms;

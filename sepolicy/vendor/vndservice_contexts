@@ -1,0 +1,5 @@
+DisplayFeatureControl u:object_r:vendor_displayfeature_control_service:s0
+vendor_qtrsdkservice u:object_r:vendor_qtrsdkservice_service:s0
+vendor.qti.data.qmsservice.IQmsService u:object_r:vendor_qms_service:s0
+vendor.qti.gnss.xtra.ILocAidlXtraService u:object_r:vendor_xtra_service:s0
+vendor.qti.data.nwmgr.INwMgr u:object_r:vendor_nwmgr_service:s0
