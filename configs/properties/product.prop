@@ -1,8 +1,5 @@
 import /product/etc/sapphire/build_${ro.boot.hwname}.prop
 
-# App
-ro.launcher.blur.appLaunch=0
-
 # Audio
 af.fast_track_multiplier=1
 audio.deep_buffer.media=true
