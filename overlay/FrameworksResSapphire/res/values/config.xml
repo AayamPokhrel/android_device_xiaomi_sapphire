@@ -400,17 +400,6 @@
         <!-- Nominal White Z --> <item>1.089058</item>
     </string-array>
 
-    <integer-array name="config_autoBrightnessLcdBacklightValues">
-        <item>10</item>
-        <item>20</item>
-        <item>40</item>
-        <item>70</item>
-        <item>110</item>
-        <item>160</item>
-        <item>200</item>
-        <item>255</item>
-    </integer-array>
-
     <integer-array name="config_ambientThresholdLevels">
         <item>2</item>
         <item>10</item>
