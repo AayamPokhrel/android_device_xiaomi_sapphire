@@ -5,7 +5,10 @@
  */
 
 #include <aidl/android/hardware/power/BnPower.h>
-#include <android-base/file.h>
+#include <dirent.h>
+#include <fcntl.h>
+#include <string.h>
+#include <unistd.h>
 #include <android-base/logging.h>
 #include <sys/ioctl.h>
 #include <linux/input.h>
@@ -20,13 +23,10 @@ int open_ts_input() {
 
         while ((ent = readdir(dir)) != NULL) {
             if (ent->d_type == DT_CHR) {
-                char absolute_path[PATH_MAX] = {0};
                 char name[80] = {0};
 
-                strcpy(absolute_path, "/dev/input/");
-                strcat(absolute_path, ent->d_name);
-
-                fd = open(absolute_path, O_RDWR);
+                fd = openat(dirfd(dir), ent->d_name, O_RDWR | O_CLOEXEC);
+                if (fd < 0) continue;
                 if (ioctl(fd, EVIOCGNAME(sizeof(name) - 1), &name) > 0) {
                     if (strcmp(name, "fts_ts") == 0 || strcmp(name, "NVTCapacitiveTouchScreen") == 0)
                         break;
@@ -74,13 +74,13 @@ bool setDeviceSpecificMode(Mode type, bool enabled) {
                     << "DT2W won't work because no supported touchscreen input devices were found";
                 return false;
             }
-            struct input_event ev;
+            struct input_event ev{};
             ev.type = EV_SYN;
             ev.code = SYN_CONFIG;
             ev.value = enabled ? kInputEventWakeupModeOn : kInputEventWakeupModeOff;
-            write(fd, &ev, sizeof(ev));
+            bool written = TEMP_FAILURE_RETRY(write(fd, &ev, sizeof(ev))) == sizeof(ev);
             close(fd);
-            return true;
+            return written;
         }
         default:
             return false;

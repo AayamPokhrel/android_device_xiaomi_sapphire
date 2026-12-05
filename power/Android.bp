@@ -1,0 +1,7 @@
+cc_library_static {
+    name: "libpower_mode_sapphire",
+    vendor: true,
+    defaults: ["android.hardware.power-ndk_shared"],
+    shared_libs: ["libbase"],
+    srcs: ["power-mode.cpp"],
+}
