@@ -60,7 +60,7 @@ function configure_zram_parameters() {
         let zRamSizeMB=4096
     fi
 
-    if [ "$low_ram" == "true" ]; then
+    if [ -f /sys/block/zram0/comp_algorithm ]; then
         echo lz4 > /sys/block/zram0/comp_algorithm
     fi
 
@@ -93,13 +93,8 @@ function configure_read_ahead_kb_values() {
     # /sys/block/dm-0/queue/read_ahead_kb to /sys/block/dm-10/queue/read_ahead_kb
     # /sys/block/sda/queue/read_ahead_kb to /sys/block/sdh/queue/read_ahead_kb
 
-    # Set 128 for <= 3GB &
-    # set 512 for >= 4GB targets.
-    if [ $MemTotal -le 3145728 ]; then
-	ra_kb=128
-    else
-	ra_kb=512
-    fi
+    # Set 128 KB read-ahead to avoid read amplification on random 4K UFS I/O
+    ra_kb=128
     if [ -f /sys/block/mmcblk0/bdi/read_ahead_kb ]; then
         echo $ra_kb > /sys/block/mmcblk0/bdi/read_ahead_kb
     fi
@@ -139,8 +134,16 @@ function configure_memory_parameters() {
     # Set allocstall_threshold to 0 for all targets.
     #
 
-    # Set swappiness to 100 for all targets
-    echo 100 > /proc/sys/vm/swappiness
+    # Favor keeping hot UI/app pages slightly longer while MGLRU reclaims smoothly
+    echo 80 > /proc/sys/vm/swappiness
+
+    if [ -f /sys/kernel/mm/lru_gen/enabled ]; then
+        echo y > /sys/kernel/mm/lru_gen/enabled
+    fi
+
+    if [ -f /proc/sys/vm/watermark_scale_factor ]; then
+        echo 30 > /proc/sys/vm/watermark_scale_factor
+    fi
 
     # Disable wsf for all targets beacause we are using efk.
     # wsf Range : 1..1000 So set to bare minimum value 1.
@@ -223,10 +226,10 @@ echo $sched_rt_runtime_us > /proc/sys/kernel/sched_rt_runtime_us
 echo 0 > /sys/devices/system/cpu/cpu0/core_ctl/enable
 # Core control parameters for gold
 echo 2 > /sys/devices/system/cpu/cpu4/core_ctl/min_cpus
-echo 60 > /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres
-echo 40 > /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres
-echo 100 > /sys/devices/system/cpu/cpu4/core_ctl/offline_delay_ms
-echo 4 > /sys/devices/system/cpu/cpu4/core_ctl/task_thres
+echo 40 > /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres
+echo 20 > /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres
+echo 250 > /sys/devices/system/cpu/cpu4/core_ctl/offline_delay_ms
+echo 3 > /sys/devices/system/cpu/cpu4/core_ctl/task_thres
 
 # Controls how many more tasks should be eligible to run on gold CPUs
 # w.r.t number of gold CPUs available to trigger assist (max number of
@@ -239,10 +242,10 @@ echo 4 > /sys/devices/system/cpu/cpu4/core_ctl/task_thres
 #echo 1 > /sys/devices/system/cpu/cpu7/core_ctl/nr_prev_assist_thresh
 
 # Setting b.L scheduler parameters
-echo 65 > /proc/sys/walt/sched_downmigrate
-echo 71 > /proc/sys/walt/sched_upmigrate
-echo 100 > /proc/sys/walt/sched_group_upmigrate
-echo 85 > /proc/sys/walt/sched_group_downmigrate
+echo 45 > /proc/sys/walt/sched_downmigrate
+echo 60 > /proc/sys/walt/sched_upmigrate
+echo 90 > /proc/sys/walt/sched_group_upmigrate
+echo 75 > /proc/sys/walt/sched_group_downmigrate
 echo 1 > /proc/sys/walt/sched_walt_rotate_big_tasks
 echo 400000000 > /proc/sys/walt/sched_coloc_downmigrate_ns
 echo 39000000 39000000 39000000 39000000 39000000 39000000 39000000 39000000 > /proc/sys/walt/sched_coloc_busy_hyst_cpu_ns
@@ -270,7 +273,7 @@ echo $silver_early_upmigrate $gold_early_upmigrate > /proc/sys/walt/sched_early_
 
 # set the threshold for low latency task boost feature which prioritize
 # binder activity tasks
-echo 325 > /proc/sys/walt/walt_low_latency_task_threshold
+echo 200 > /proc/sys/walt/walt_low_latency_task_threshold
 
 # cpuset parameters
 echo 0-3 > /dev/cpuset/background/cpus
@@ -284,21 +287,28 @@ echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
 
 # configure governor settings for silver cluster
 echo "walt" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
+echo 3000 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
 echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us
-echo 1516800 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
-echo 691200 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+echo 1804800 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
+echo 940800 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
 echo 1 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
-echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
+echo 1190400 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
+
+# configure input boost settings
+echo 1516800 0 0 0 1766400 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
+echo 150 > /proc/sys/walt/input_boost/input_boost_ms
+
+echo 1804800 0 0 0 2400000 0 0 0 > /proc/sys/walt/input_boost/powerkey_input_boost_freq
+echo 400 > /proc/sys/walt/input_boost/powerkey_input_boost_ms
 
 # configure governor settings for gold cluster
 echo "walt" > /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
-echo 0 > /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us
+echo 3000 > /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us
 echo 0 > /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us
-echo 1344000 > /sys/devices/system/cpu/cpufreq/policy4/walt/hispeed_freq
+echo 2208000 > /sys/devices/system/cpu/cpufreq/policy4/walt/hispeed_freq
 echo 1056000 > /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
 echo 1 > /sys/devices/system/cpu/cpufreq/policy4/walt/pl
-echo 0 > /sys/devices/system/cpu/cpufreq/policy4/walt/rtg_boost_freq
+echo 1766400 > /sys/devices/system/cpu/cpufreq/policy4/walt/rtg_boost_freq
 
 # cpuset parameters
 echo 0-2 > /dev/cpuset/background/cpus
@@ -319,15 +329,21 @@ for ddrbw in $bus_dcvs/DDR/*bwmon-ddr
 do
 	echo "762 2086 2929 3879 5931 6881 7980" > $ddrbw/mbps_zones
 	echo 4 > $ddrbw/sample_ms
-	echo 85 > $ddrbw/io_percent
+	echo 60 > $ddrbw/io_percent
 	echo 20 > $ddrbw/hist_memory
-	echo 0 > $ddrbw/hyst_length
-	echo 80 > $ddrbw/down_thres
+	echo 2 > $ddrbw/hyst_length
+	echo 60 > $ddrbw/down_thres
 	echo 0 > $ddrbw/guard_band_mbps
-	echo 250 > $ddrbw/up_scale
-	echo 1600 > $ddrbw/idle_mbps
+	echo 300 > $ddrbw/up_scale
+	echo 2086 > $ddrbw/idle_mbps
 	echo 2092000 > $ddrbw/max_freq
 done
+
+# Configure Adreno KGSL responsiveness
+if [ -d /sys/class/kgsl/kgsl-3d0 ]; then
+	echo 120 > /sys/class/kgsl/kgsl-3d0/idle_timer
+	echo 0 > /sys/class/kgsl/kgsl-3d0/bus_split
+fi
 
 echo s2idle > /sys/power/mem_sleep
 echo N > /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
