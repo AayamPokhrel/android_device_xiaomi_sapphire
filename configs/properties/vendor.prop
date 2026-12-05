@@ -11,6 +11,7 @@ persist.vendor.audio.fluence.tmic.enabled=false
 persist.vendor.audio.fluence.voicecall=true
 persist.vendor.audio.fluence.voicecomm=true
 persist.vendor.audio.fluence.voicerec=false
+persist.vendor.audio.misound.disable=true
 persist.vendor.audio.ras.enabled=false
 persist.vendor.audio.spv3.enable=true
 persist.vendor.audio.voicecall.speaker.stereo=true
@@ -28,6 +29,7 @@ ro.vendor.audio.sfx.scenario=true
 ro.vendor.audio.sos=true
 ro.vendor.audio.soundfx.type=mi
 ro.vendor.audio.soundfx.usb=true
+ro.vendor.audio.spk.stereo=true
 ro.vendor.audio.surround.support=true
 ro.vendor.audio.vocal.support=true
 ro.vendor.audio.voice.change.support=true
@@ -139,15 +141,14 @@ bluetooth.profile.sap.server.enabled?=true
 persist.bluetooth.a2dp_offload.disabled=false
 persist.vendor.qcom.bluetooth.aac_frm_ctl.enabled=true
 persist.vendor.qcom.bluetooth.aac_vbr_ctl.enabled=true
-persist.vendor.btstack.enable.twsplus=true
-persist.vendor.btstack.enable.twsplussho=true
 persist.vendor.qcom.bluetooth.scram.enabled=false
 persist.vendor.qcom.bluetooth.soc=cherokee
 ro.bluetooth.a2dp_offload.supported=true
 
 # Camera
-camera.disable_zsl_mode=1
+camera.disable_zsl_mode=0
 sys.haptic.ignoreWhenCamera=true
+sys.haptic.unblockWhenCamera=true
 
 # Charger
 persist.vendor.quick.charge=1
@@ -155,8 +156,6 @@ persist.vendor.quick.charge=1
 # Codec C2
 debug.c2.use_dmabufheaps=1
 debug.stagefright.c2inputsurface=-1
-debug.stagefright.ccodec=4
-debug.stagefright.omx_default_rank=0
 vendor.qc2audio.per_frame.flac.dec.enabled=true
 vendor.qc2audio.suspend.enabled=true
 
@@ -175,43 +174,30 @@ drm.service.enabled=true
 
 # Display
 debug.egl.hw=0
-debug.hwui.skip_eglmanager_telemetry=true
 debug.mdpcomp.logs=0
-debug.sf.auto_latch_unsignaled=0
-debug.sf.use_phase_offsets_as_durations=1
-debug.sf.defer_refresh_rate_when_off=1
-debug.sf.region_sampling_timer_timeout_ns=200000000
-debug.sf.region_sampling_period_ns=200000000
-debug.sf.late.sf.duration=10500000
-debug.sf.late.app.duration=16600000
-debug.sf.early.sf.duration=16600000
-debug.sf.early.app.duration=16600000
-debug.sf.earlyGl.sf.duration=16600000
-debug.sf.earlyGl.app.duration=16600000
-debug.sf.enable_hwc_vds=1
-debug.sf.enable_gl_backpressure=0
-debug.sf.frame_rate_multiple_threshold=120
-debug.sf.enable_transaction_tracing=false
 debug.sf.hw=0
-debug.sf.predict_hwc_composition_strategy=0
-debug.sf.disable_client_composition_cache=1
+debug.sf.enable_advanced_sf_phase_offset=1
+debug.sf.high_fps_early_gl_phase_offset_ns=-5000000
+debug.sf.high_fps_early_phase_offset_ns=-5000000
+debug.sf.high_fps_late_app_phase_offset_ns=1000000
+debug.sf.high_fps_late_sf_phase_offset_ns=-5000000
+debug.sf.enable_egl_image_tracker=0
+debug.sf.predict_hwc_composition_strategy=1
 debug.sf.treat_170m_as_sRGB=1
-persist.sys.sf.color_mode=268
-persist.sys.sf.color_saturation=1.1
-ro.config.avoid_gfx_accel=true
-persist.sys.sf.native_mode=258
+persist.sys.sf.color_mode=0
+persist.sys.sf.color_saturation=1.0
+ro.surface_flinger.clear_slots_with_set_layer_buffer=true
 ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
-ro.surface_flinger.has_HDR_display=true
+ro.surface_flinger.has_HDR_display=false
 ro.surface_flinger.has_wide_color_display=true
 ro.surface_flinger.max_frame_buffer_acquired_buffers=3
 ro.surface_flinger.max_virtual_display_dimension=4096
 ro.surface_flinger.protected_contents=true
-ro.surface_flinger.set_touch_timer_ms=200
-ro.surface_flinger.uclamp.min=180
+ro.surface_flinger.set_touch_timer_ms=300
+ro.surface_flinger.uclamp.min=256
 ro.surface_flinger.use_color_management=true
 ro.surface_flinger.wcg_composition_dataspace=143261696
 ro.surface_flinger.enable_frame_rate_override=false
-ro.surface_flinger.support_kernel_idle_timer=true
 ro.vendor.display.type=oled
 vendor.display.camera_noc_efficiency_factor=0.70
 vendor.display.comp_mask=8192
@@ -220,6 +206,7 @@ vendor.display.disable_excl_rect_partial_fb=1
 vendor.display.disable_hw_recovery_dump=1
 vendor.display.disable_idle_time_hdr=1
 vendor.display.disable_idle_time_video=1
+# Stock init.qti.display_boot.sh disables layer stitching on Khaje.
 vendor.display.disable_layer_stitch=1
 vendor.display.disable_rotator_ubwc=1
 vendor.display.disable_scaler=0
@@ -237,35 +224,17 @@ vendor.display.secure_preview_buffer_format=420_sp
 vendor.display.use_smooth_motion=1
 vendor.display.vds_allow_hwc=0
 vendor.gralloc.disable_ubwc=0
+vendor.gralloc.use_dma_buf_heaps=1
 vendor.gralloc.secure_preview_buffer_format=420_sp
 debug.hwui.renderer=skiagl
 debug.renderengine.backend=skiaglthreaded
 debug.hwui.skia_tracing_enabled=false
 debug.hwui.skia_use_perfetto_track_events=false
-renderthread.skia.reduceopstasksplitting=true
 debug.sdm.support_writeback=0
 
 # Disable logs
 debug.systemui.latency_tracking=0
-persist.sample.eyetracking.log=0
-ro.com.google.locationfeatures=0
-ro.com.google.networklocation=0
-media.metrics.enabled=0
-sys.debug.watchdog=0
-media.metrics=0
-config.stats=0
-persist.traced.enable=0
 debug.atrace.tags.enableflags=0
-debugtool.anrhistory=0
-profiler.debugmonitor=false
-profiler.launch=false
-profiler.hung.dumpdobugreport=false
-profiler.force_disable_ulog=true
-profiler.force_disable_err_rpt=true
-logd.statistics=0
-persist.sys.loglevel=0
-sys.log.app=0
-trustkernel.log.state=disable
 
 # Displayfeature
 ro.vendor.all_modes.colorpick_adjust=true
@@ -287,9 +256,6 @@ vendor.hw.fm.init=0
 # FRP
 ro.frp.pst=/dev/block/bootdevice/by-name/frp
 
-# FS-verity
-ro.apk_verity.mode=2
-
 # Gatekeeper
 vendor.gatekeeper.is_security_level_spu=0
 
@@ -308,19 +274,6 @@ ro.hardware.keystore_desede=true
 
 # Log
 ro.control_privapp_permissions=enforce
-
-# Media
-vendor.mm.enable.qcom_parser=16711663
-persist.mm.enable.prefetch=true
-
-# Reduce the delay before killing inactive processes
-persist.sys.purgeable_assets=1
-
-# Miscellaneous performance tweaks
-persist.service.lgospd.enable=0
-persist.service.pcsync.enable=0
-persist.service.mount.playsnd=0
-ro.config.nocheckin=1
 
 # Netflix
 vendor.netflix.bsp_rev=Q6115-31409-1
@@ -363,9 +316,11 @@ persist.vendor.sensors.hal_trigger_ssr=false
 persist.vendor.sensors.support_direct_channel=false
 ro.vendor.sensors.xiaomi.udfps=true
 
+# IMS
+persist.vendor.ims.no_stapa=1
+
 # USB
 ro.usb.uvc.enabled=true
-persist.sys.usb.config=none
 sys.usb.mtp.batchcancel=1
 vendor.usb.diag.func.name=ffs
 vendor.usb.dpl.inst.name=dpl
@@ -386,27 +341,7 @@ ro.hardware.wlan.chip=wcn3988
 # Zygote
 zygote.critical_window.minute=10
 
-# Touch Hax 
-touch.size.scale=1
-touch.size.bias=0
-touch.size.isSummed=0
-touch.pressure.scale=0.001
-touch.distance.calibration=none
-touch.distance.scale=0
-touch.coverage.calibration=box
-touch.gestureMode=spots
-MultitouchSettleInterval=1ms
-MultitouchMinDistance=1px
-TapInterval=1ms
-TapSlop=1px
-
-# Tombstoned
-tombstoned.max_tombstone_count=0
-
 # Fling
-ro.min.fling_velocity=160
-ro.max.fling_velocity=20000
 ro.vendor.qti.cgroup_follow.enable=true
 persist.vendor.qti.inputopts.enable=true
 persist.vendor.qti.inputopts.movetouchslop=0.6
-ro.qcom.adreno.qgl.ShaderStorageImageExtendedFormats=0
