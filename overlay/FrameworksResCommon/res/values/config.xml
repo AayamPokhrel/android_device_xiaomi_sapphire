@@ -436,4 +436,29 @@
         <!-- Pocket Lock -->
     <bool name="config_pocketModeSupported">false</bool>
 
+
+    <integer-array name="config_doubleClickVibePattern">
+        <item>0</item>
+        <item>30</item>
+        <item>100</item>
+        <item>30</item>
+    </integer-array>
+
+    <integer-array name="config_defaultNotificationVibePattern">
+        <item>0</item>
+        <item>350</item>
+        <item>250</item>
+        <item>350</item>
+    </integer-array>
+
+    <integer-array name="config_notificationFallbackVibePattern">
+        <item>0</item>
+        <item>100</item>
+        <item>150</item>
+        <item>100</item>
+    </integer-array>
+
+    <bool name="config_dozeEnabled">true</bool>
+
+    <bool name="config_dozePickupGestureEnabled">true</bool>
 </resources>

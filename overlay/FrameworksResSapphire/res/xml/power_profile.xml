@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <device name="Android">
     <item name="none">0</item>
-    <item name="screen.on">115.49</item>
-    <item name="screen.full">131.25</item>
+    <item name="screen.on.display0">115.49</item>
+    <item name="screen.full.display0">131.25</item>
     <array name="cpu.clusters.cores">
         <value>4</value>
         <value>4</value>
@@ -66,9 +66,18 @@
         <value>85</value>
         <value>8.5</value>
     </array>
-    <item name="modem.controller.idle">4.4</item>
-    <item name="modem.controller.rx">168</item>
-    <item name="modem.controller.tx">163</item>
+    <modem>
+        <sleep>0</sleep>
+        <idle>4.4</idle>
+        <active rat="DEFAULT">
+            <receive>168</receive>
+            <transmit level="0">163</transmit>
+            <transmit level="1">163</transmit>
+            <transmit level="2">163</transmit>
+            <transmit level="3">163</transmit>
+            <transmit level="4">163</transmit>
+        </active>
+    </modem>
     <item name="modem.controller.voltage">3700</item>
     <array name="memory.bandwidths">
         <value>13.5</value>
@@ -76,7 +85,9 @@
     <item name="wifi.controller.idle">1.22</item>
     <item name="wifi.controller.rx">121</item>
     <item name="wifi.controller.tx">156</item>
-    <array name="wifi.controller.tx_levels">1 </array>
+    <array name="wifi.controller.tx_levels">
+        <value>1</value>
+    </array>
     <item name="wifi.controller.voltage">3700</item>
     <array name="wifi.batchedscan">
         <value>.0001</value>

@@ -71,4 +71,10 @@
      -->
     <bool name="config_wifiAllowMultipleNetworksOnSameAwareNdi" translatable="false">true</bool>
 
+
+    <bool name="config_wifi11axSupportOverride" translatable="false">false</bool>
+
+    <bool name="config_wifiSoftapOweSupported" translatable="false">true</bool>
+
+    <bool name="config_wifiSoftapOweTransitionSupported" translatable="false">true</bool>
 </resources>

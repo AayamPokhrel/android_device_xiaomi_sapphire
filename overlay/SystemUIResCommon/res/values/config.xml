@@ -59,4 +59,10 @@
     <integer name="config_cpuTempDivider" translatable="false">1000</integer>
     <bool name="config_supportsVONR">false</bool>
     <string name="config_screenRecorderAVCProfileLevel" translatable="false">3.1</string>
+
+    <bool name="doze_proximity_sensor_supported">true</bool>
+
+    <bool name="doze_proximity_check_before_pulse">true</bool>
+
+    <bool name="config_enableShellMainThread">true</bool>
 </resources>
