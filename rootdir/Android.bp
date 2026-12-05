@@ -11,25 +11,11 @@ prebuilt_etc {
     vendor_ramdisk_available: true,
 }
 
-// zram
-prebuilt_etc {
-    name: "fstab.zram",
-    src: "etc/fstab.zram",
-    vendor: true,
-}
-
 // Init configuration files
 prebuilt_etc {
     name: "init.qcom.rc",
     src: "etc/init.qcom.rc",
     sub_dir: "init/hw",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "init.sapphire.perf.rc",
-    src: "etc/init.sapphire.perf.rc",
-    sub_dir: "init",
     vendor: true,
 }
 
@@ -78,12 +64,6 @@ sh_binary {
 rust_binary {
     name: "sapphire_goodix_events",
     srcs: ["bin/goodix_events.rs"],
-    vendor: true,
-}
-
-sh_binary {
-    name: "init.sapphire_perf.sh",
-    src: "bin/init.sapphire_perf.sh",
     vendor: true,
 }
 
