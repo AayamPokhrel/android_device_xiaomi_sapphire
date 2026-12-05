@@ -78,12 +78,12 @@ service vendor.goodix-events /vendor/bin/sapphire_goodix_events
     disabled
     oneshot
 
-service vendor.sensors-hal-2-1-multihal /vendor/bin/hw/android.hardware.sensors@2.1-service.xiaomi-multihal
+service vendor.sensors-hal-multihal /vendor/bin/hw/android.hardware.sensors-service.xiaomi-multihal
     override
     class hal
     user system
-    group system wakelock context_hub
-    writepid /dev/cpuset/system-background/tasks
+    group system wakelock context_hub input uhid
+    task_profiles ServiceCapacityLow
     socket audio_us_socket_1 seqpacket 0666 system system
     capabilities BLOCK_SUSPEND
     rlimit rtprio 10 10        
