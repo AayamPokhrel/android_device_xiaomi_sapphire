@@ -14,33 +14,21 @@
  * limitations under the License.
  */
 
-#include <cstdlib>
-#include <fstream>
-#include <string.h>
+#include <cstdint>
+#include <string>
 #include <unistd.h>
-#include <vector>
 
 #include <android-base/properties.h>
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
 #include <sys/_system_properties.h>
 #include <sys/sysinfo.h>
 
-#include "property_service.h"
 #include "vendor_init.h"
 
 using android::base::GetProperty;
 using std::string;
 
-std::vector<std::string> ro_props_default_source_order = {
-    "",
-    "odm.",
-    "product.",
-    "system.",
-    "system_dlkm.",
-    "system_ext.",
-    "vendor.",
-    "vendor_dlkm.",
-};
+namespace {
 
 bool IsRecoveryMode() {
     return access("/system/bin/recovery", F_OK) == 0;
@@ -80,53 +68,32 @@ void load_redmi_sapphiren() {
     property_override("vendor.usb.product_string", "Redmi Note 13 NFC");
 }
 
+}  // namespace
+
 void vendor_load_properties() {
     std::string hwname = GetProperty("ro.boot.hwname", "");
-    if (access("/system/bin/recovery", F_OK) != 0) {
-    if (hwname == "sapphire") {
-        load_redmi_sapphire();
-    } else if (hwname == "sapphiren") {
-        load_redmi_sapphiren();
-       }
-    }
-
-    // Override first api level for safetynet
     if (!IsRecoveryMode()) {
-        property_override("ro.product.first_api_level", "32");
+        if (hwname == "sapphire") {
+            load_redmi_sapphire();
+        } else if (hwname == "sapphiren") {
+            load_redmi_sapphiren();
+        }
     }
 
     // Set hardware revision
-    property_override("ro.boot.hardware.revision", GetProperty("ro.boot.hwversion", "").c_str());
-
-    // Set dalvik heap configuration
-    std::string heapstartsize, heapgrowthlimit, heapsize, heapminfree,
-			heapmaxfree, heaptargetutilization;
+    const auto hwversion = GetProperty("ro.boot.hwversion", "");
+    if (!hwversion.empty()) {
+        property_override("ro.boot.hardware.revision", hwversion);
+    }
 
     struct sysinfo sys;
-    sysinfo(&sys);
-
-    if (sys.totalram > 6144ull * 1024 * 1024) {
-        // from - phone-xhdpi-8192-dalvik-heap.mk
-        heapstartsize = "16m";
-        heapgrowthlimit = "384m";
-        heapsize = "512m";
-        heaptargetutilization = "0.75";
-        heapminfree = "512k";
-        heapmaxfree = "8m";
-    } else if (sys.totalram > 4096ull * 1024 * 1024) {
-        // from - phone-xhdpi-6144-dalvik-heap.mk
-        heapstartsize = "16m";
-        heapgrowthlimit = "384m";
-        heapsize = "512m";
-        heaptargetutilization = "0.75";
-        heapminfree = "512k";
-        heapmaxfree = "8m";
-    } 
-
-    property_override("dalvik.vm.heapstartsize", heapstartsize);
-    property_override("dalvik.vm.heapgrowthlimit", heapgrowthlimit);
-    property_override("dalvik.vm.heapsize", heapsize);
-    property_override("dalvik.vm.heaptargetutilization", heaptargetutilization);
-    property_override("dalvik.vm.heapminfree", heapminfree);
-    property_override("dalvik.vm.heapmaxfree", heapmaxfree);
+    if (sysinfo(&sys) != 0 || static_cast<uint64_t>(sys.totalram) * sys.mem_unit <= (4ULL << 30)) {
+        return;
+    }
+    property_override("dalvik.vm.heapstartsize", "16m");
+    property_override("dalvik.vm.heapgrowthlimit", "384m");
+    property_override("dalvik.vm.heapsize", "512m");
+    property_override("dalvik.vm.heaptargetutilization", "0.75");
+    property_override("dalvik.vm.heapminfree", "512k");
+    property_override("dalvik.vm.heapmaxfree", "8m");
 }

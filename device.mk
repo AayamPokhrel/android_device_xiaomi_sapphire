@@ -84,8 +84,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     XiaomiDolby
 
-AUDIO_HAL_DIR := hardware/qcom-caf/sm6225/audio/primary-hal
-
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/qssi/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/audio_effects.xml \
@@ -191,7 +189,7 @@ PRODUCT_ALWAYS_PREOPT_EXTRACTED_APK := true
 
 # Use a profile based boot image for this device
 PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
-PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION := frameworks/base/config/boot-image-profile.txt
+PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION := frameworks/base/boot/boot-image-profile.txt
 
 # Speed profile services and wifi-service to reduce RAM and storage
 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
@@ -202,7 +200,6 @@ USE_DEX2OAT_DEBUG := false
 PRODUCT_DEXPREOPT_SPEED_APPS += \
     SystemUI \
     Launcher3QuickStep \
-    SettingsInlelligence \
     SettingsProvider \
     Settings
 
@@ -578,6 +575,11 @@ PRODUCT_COPY_FILES += \
 # Shims
 PRODUCT_PACKAGES += \
     libhidlbase_shim
+
+# OTA hardware variants
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/ota/build_sapphire.prop:$(TARGET_COPY_OUT_PRODUCT)/etc/sapphire/build_sapphire.prop \
+    $(LOCAL_PATH)/configs/ota/build_sapphiren.prop:$(TARGET_COPY_OUT_PRODUCT)/etc/sapphire/build_sapphiren.prop
 
 # Shipping API
 BOARD_SHIPPING_API_LEVEL := 33

@@ -19,6 +19,7 @@ RELAX_USES_LIBRARY_CHECK := true
 
 # A/B
 AB_OTA_UPDATER := true
+BOOT_VAR_OTA_CONFIG := $(DEVICE_PATH)/configs/ota/boot_variables.txt
 
 AB_OTA_PARTITIONS += \
     boot \
@@ -26,6 +27,7 @@ AB_OTA_PARTITIONS += \
     init_boot \
     odm \
     product \
+    recovery \
     system \
     system_dlkm \
     system_ext \
@@ -100,7 +102,7 @@ TARGET_GLOBAL_OPTIMIZATION := O3
 TARGET_GLOBAL_THINLTO := true
 
 # Init
-TARGET_INIT_VENDOR_LIB := //$(DEVICE_PATH):init_sapphire
+$(call soong_config_set,libinit,vendor_init_lib,//$(DEVICE_PATH):init_sapphire)
 TARGET_RECOVERY_DEVICE_MODULES := init_sapphire
 
 # Kernel
@@ -263,8 +265,9 @@ BOOT_SECURITY_PATCH := 2024-09-01
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
 # Sepolicy
-include device/qcom/sepolicy_vndr/sm6225/SEPolicy.mk
-include device/xiaomi/sepolicy/SEPolicy.mk
+include device/qcom/sepolicy_vndr/SEPolicy.mk
+include device/lineage/sepolicy/libion/sepolicy.mk
+include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
@@ -306,9 +309,7 @@ BOARD_AVB_VENDOR_DLKM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 BOARD_AVB_ODM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 
 # VINTF
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
-    $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml \
-    vendor/lineage/config/device_framework_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml
 DEVICE_FRAMEWORK_MANIFEST_FILE += $(DEVICE_PATH)/configs/vintf/framework_manifest.xml
 DEVICE_MANIFEST_FILE += \
     $(DEVICE_PATH)/configs/vintf/manifest.xml \
