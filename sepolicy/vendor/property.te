@@ -15,3 +15,4 @@ vendor_public_prop(vendor_fp_prop)
 
 # WiFi
 vendor_public_prop(vendor_wifimac_prop)
+vendor_internal_prop(vendor_sapphire_modules_ready_prop)

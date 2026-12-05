@@ -19,3 +19,4 @@ vendor.sys.fp.                           u:object_r:vendor_fp_prop:s0
 # Radio
 ro.vendor.ril.svlte1x  u:object_r:vendor_radio_prop:s0
 ro.vendor.ril.svdo  u:object_r:vendor_radio_prop:s0
+vendor.all.modules.ready u:object_r:vendor_sapphire_modules_ready_prop:s0 exact bool
