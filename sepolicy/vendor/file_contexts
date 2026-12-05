@@ -28,15 +28,8 @@
 # Fix Goodix events
 /vendor/bin/sapphire_goodix_events                                       u:object_r:vendor_goodix_events_exec:s0
 
-# Health
-/vendor/bin/hw/android\.hardware\.health-service\.xiaomi                              u:object_r:hal_health_default_exec:s0
-
 # Init
 /(vendor|system/vendor)/bin/init\.qti\.write\.sh    u:object_r:vendor_qti_init_shell_bg_exec:s0
-
-# IR
-/dev/lirc[0-9]+ u:object_r:lirc_device:s0
-/vendor/bin/hw/android\.hardware\.ir-service\.xiaomi u:object_r:hal_ir_default_exec:s0
 
 # KeyMint and Qualcomm secure buffer heaps
 /vendor/bin/hw/android\.hardware\.security\.keymint-service-qti u:object_r:vendor_hal_keymint_qti_exec:s0
