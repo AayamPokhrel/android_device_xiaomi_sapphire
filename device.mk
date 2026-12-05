@@ -25,6 +25,9 @@ $(call inherit-product, vendor/xiaomi/sapphire/sapphire-vendor.mk)
 # Call the MiuiCamera setup
 $(call inherit-product-if-exists, device/xiaomi/miuicamera-sapphire/device.mk)
 
+# Kbuild builds the external drivers. The platform supplies their Soong header modules.
+PRODUCT_SOURCE_ROOT_DIRS += -kernel/xiaomi/sapphire/ext-modules
+
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
@@ -63,6 +66,9 @@ PRODUCT_PACKAGES += \
     com.dsi.ant@1.0.vendor
 
 # Audio
+# Sapphire ships the proprietary Bengal sound-trigger HAL.
+PRODUCT_SOURCE_ROOT_DIRS += -vendor/qcom/opensource/audio-hal/st-hal-ar-legacy
+
 PRODUCT_PACKAGES += \
     android.hardware.audio@7.0-impl \
     android.hardware.audio.effect@7.0-impl \
