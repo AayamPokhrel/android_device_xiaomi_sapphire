@@ -46,4 +46,6 @@
         <item>restart_systemui</item>
     </string-array>
 
+    <integer name="config_chargingControlTimeMargin">90</integer>
+    <integer name="config_chargingControlBatteryRechargeMargin">1</integer>
 </resources>

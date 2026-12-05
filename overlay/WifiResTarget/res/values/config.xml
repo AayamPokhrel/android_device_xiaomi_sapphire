@@ -23,15 +23,6 @@
     <!-- Boolean indicating performing a partial initial scan is enabled -->
     <bool name="config_wifiEnablePartialInitialScan" translatable="false">true</bool>
 
-    <!-- Boolean indicating connected frequency enhancement is enabled/disabled -->
-    <bool name="config_wifiConnectedFrequencyEnhancementEnabled" translatable="false">true</bool>
-
-    <!-- Wifi driver supports Beacon Protection for SoftAp -->
-    <bool name="config_vendor_softap_beacon_protection_supported" translatable="false">true</bool>
-
-    <!-- Wifi driver supports Ocv for SoftAp -->
-    <bool name="config_vendor_softap_ocv_supported" translatable="false">true</bool>
-
     <!-- Wifi driver supports Automatic channel selection (ACS) for softap -->
     <bool name="config_wifi_softap_acs_supported" translatable="false">true</bool>
 
