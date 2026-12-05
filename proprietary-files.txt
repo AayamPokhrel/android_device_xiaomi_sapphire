@@ -879,7 +879,6 @@ vendor/bin/hw/android.hardware.drm-service.widevine
 vendor/bin/hw/vendor.qti.hardware.qseecom@1.0-service
 vendor/bin/qseecomd
 vendor/etc/init/android.hardware.drm-service.widevine.rc
-vendor/etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc
 vendor/etc/init/vendor.qti.hardware.qseecom@1.0-service.rc
 vendor/etc/vintf/manifest/manifest_android.hardware.drm-service.widevine.xml
 vendor/lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so
