@@ -1,1 +1,13 @@
 allow hal_graphics_composer_default vendor_sensors_prop:file { read open getattr map };
+
+allow hal_graphics_allocator_default {
+    vendor_dmabuf_system_heap_device
+    vendor_dmabuf_system_uncached_heap_device
+    vendor_dmabuf_secure_pixel
+    vendor_dmabuf_secure_cdsp_heap_device
+    vendor_dmabuf_display_heap_device
+    vendor_membuf_dev
+    vendor_sapphire_display_vm_device
+}:chr_file r_file_perms;
+
+allow hal_graphics_composer_default vendor_dmabuf_system_heap_device:chr_file r_file_perms;

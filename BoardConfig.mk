@@ -81,6 +81,7 @@ MALLOC_SVELTE := true
 MALLOC_SVELTE_FOR_LIBC32 := true
 
 # Display
+TARGET_GRALLOC_HANDLE_HAS_RESERVED_SIZE := true
 SOONG_CONFIG_NAMESPACES += qcomDisplayVars
 SOONG_CONFIG_qcomDisplayVars += target_panel_dimension_multiplier
 SOONG_CONFIG_qcomDisplayVars_target_panel_dimension_multiplier := 10
