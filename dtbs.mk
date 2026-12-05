@@ -27,6 +27,7 @@ SAPPHIRE_DT_TOOLS := \
 SAPPHIRE_DT_INPUTS := $(shell find $(SAPPHIRE_DT_SRC) -type f \
     -not -path '*/.git/*' -not -path '*/out/*' 2>/dev/null)
 
+$(SAPPHIRE_DT_OUT)/dtb.img: .KATI_IMPLICIT_OUTPUTS := $(SAPPHIRE_DT_OUT)/dtbo.img
 $(SAPPHIRE_DT_OUT)/dtb.img: $(SAPPHIRE_DT_TOOLS) $(SAPPHIRE_DT_INPUTS)
 	@echo "Building sapphire dtb.img and dtbo.img"
 	$(hide) rm -rf $(SAPPHIRE_DT_OUT)
@@ -43,8 +44,6 @@ $(SAPPHIRE_DT_OUT)/dtb.img: $(SAPPHIRE_DT_TOOLS) $(SAPPHIRE_DT_INPUTS)
 		CAMERA_KERNEL_DIR=$(abspath $(TARGET_KERNEL_EXT_MODULE_ROOT))/qcom/opensource/camera-kernel \
 		OUT=$(abspath $(SAPPHIRE_DT_OUT)) \
 		bash $(SAPPHIRE_DT_SRC)/build.sh
-
-$(SAPPHIRE_DT_OUT)/dtbo.img: $(SAPPHIRE_DT_OUT)/dtb.img
 
 $(INSTALLED_DTBIMAGE_TARGET): $(SAPPHIRE_DT_OUT)/dtb.img
 	$(hide) mkdir -p $(dir $@)
