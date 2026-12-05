@@ -75,9 +75,9 @@ sh_binary {
     vendor: true,
 }
 
-sh_binary {
-    name: "init.goodix.events.sh",
-    src: "bin/init.goodix.events.sh",
+rust_binary {
+    name: "sapphire_goodix_events",
+    srcs: ["bin/goodix_events.rs"],
     vendor: true,
 }
 

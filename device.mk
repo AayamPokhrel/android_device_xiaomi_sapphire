@@ -356,7 +356,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     init.class_main.sh \
-    init.goodix.events.sh \
+    sapphire_goodix_events \
     init.kernel.post_boot-bengal.sh \
     init.kernel.post_boot-bengal-iot.sh \
     init.kernel.post_boot.sh \

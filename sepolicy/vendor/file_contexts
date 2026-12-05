@@ -22,7 +22,7 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.3-service\.xiaomi u:object_r:hal_fingerprint_default_exec:s0
 
 # Fix Goodix events
-/vendor/bin/init.goodix.events.sh                                       u:object_r:vendor_goodix_events_exec:s0
+/vendor/bin/sapphire_goodix_events                                       u:object_r:vendor_goodix_events_exec:s0
 
 # Health
 /vendor/bin/hw/android\.hardware\.health-service\.xiaomi                              u:object_r:hal_health_default_exec:s0

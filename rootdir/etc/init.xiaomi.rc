@@ -69,7 +69,7 @@ service stflashtool /vendor/bin/STFlashTool
     user nfc
     oneshot
 
-service vendor.goodix-events /vendor/bin/init.goodix.events.sh
+service vendor.goodix-events /vendor/bin/sapphire_goodix_events
     class late_start
     user root
     group root system input
