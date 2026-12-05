@@ -255,23 +255,17 @@ sys.debug.watchdog=0
 media.metrics=0
 config.stats=0
 persist.traced.enable=0
-persist.sample.eyetracking.log=0
 debug.atrace.tags.enableflags=0
 debugtool.anrhistory=0
-ro.debuggable=1
 profiler.debugmonitor=false
 profiler.launch=false
 profiler.hung.dumpdobugreport=false
-debug.atrace.tags.enableflags=0
 profiler.force_disable_ulog=true
 profiler.force_disable_err_rpt=true
-debug.atrace.tags.enableflags=0
 logd.statistics=0
 persist.sys.loglevel=0
 sys.log.app=0
 trustkernel.log.state=disable
-debug.mdpcomp.logs=0
-debug.atrace.tags.enableflags=0
 
 # Displayfeature
 ro.vendor.all_modes.colorpick_adjust=true
@@ -312,7 +306,6 @@ ro.hardware.keystore_desede=true
 ro.control_privapp_permissions=enforce
 
 # Media
-media.stagefright.thumbnail.prefer_hw_codecs=true
 vendor.mm.enable.qcom_parser=16711663
 persist.mm.enable.prefetch=true
 
@@ -408,7 +401,6 @@ tombstoned.max_tombstone_count=0
 
 # Fling
 ro.min.fling_velocity=160
-ro.max.fling_velocity=20000
 ro.max.fling_velocity=20000
 ro.vendor.qti.cgroup_follow.enable=true
 persist.vendor.qti.inputopts.enable=true
