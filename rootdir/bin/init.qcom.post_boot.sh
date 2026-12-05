@@ -870,29 +870,6 @@ function configure_zram_parameters() {
     fi
 }
 
-function configure_read_ahead_kb_values() {
-    MemTotalStr=`cat /proc/meminfo | grep MemTotal`
-    MemTotal=${MemTotalStr:16:8}
-
-    dmpts=$(ls /sys/block/*/queue/read_ahead_kb | grep -e dm -e mmc)
-
-    # Set 128 for <= 3GB &
-    # set 512 for >= 4GB targets.
-    if [ $MemTotal -le 3145728 ]; then
-        echo 128 > /sys/block/mmcblk0/bdi/read_ahead_kb
-        echo 128 > /sys/block/mmcblk0rpmb/bdi/read_ahead_kb
-        for dm in $dmpts; do
-            echo 128 > $dm
-        done
-    else
-        echo 512 > /sys/block/mmcblk0/bdi/read_ahead_kb
-        echo 512 > /sys/block/mmcblk0rpmb/bdi/read_ahead_kb
-        for dm in $dmpts; do
-            echo 512 > $dm
-        done
-    fi
-}
-
 function disable_core_ctl() {
     if [ -f /sys/devices/system/cpu/cpu0/core_ctl/enable ]; then
         echo 0 > /sys/devices/system/cpu/cpu0/core_ctl/enable
@@ -956,7 +933,6 @@ low_ram=`getprop ro.config.low_ram`
 if [ "$ProductName" == "msmnile" ] || [ "$ProductName" == "kona" ] || [ "$ProductName" == "sdmshrike_au" ]; then
       # Enable ZRAM
       configure_zram_parameters
-      configure_read_ahead_kb_values
       echo 0 > /proc/sys/vm/page-cluster
       echo 100 > /proc/sys/vm/swappiness
 else
@@ -1071,7 +1047,6 @@ else
 
     configure_zram_parameters
 
-    configure_read_ahead_kb_values
 
     enable_swap
 fi
@@ -5297,7 +5272,7 @@ case "$target" in
 		echo 4-7 > /dev/cpuset/background/cpus
 		echo 4-7 > /dev/cpuset/system-background/cpus
 
-        	# Enable oom_reaper
+                # Enable oom_reaper
 		if [ -f /sys/module/lowmemorykiller/parameters/oom_reaper ]; then
 			echo 1 > /sys/module/lowmemorykiller/parameters/oom_reaper
 		else
@@ -5357,7 +5332,7 @@ case "$target" in
 		# configure governor settings for silver cluster
 		echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
 		echo 0 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us
-        	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us
+                echo 0 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us
 		echo 1209600 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/hispeed_freq
 		echo 576000 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
 		echo 1 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/pl
@@ -5384,7 +5359,7 @@ case "$target" in
 		# wsf Range : 1..1000 So set to bare minimum value 1.
 	        echo 1 > /proc/sys/vm/watermark_scale_factor
 
-        	# Enable oom_reaper
+                # Enable oom_reaper
 		if [ -f /sys/module/lowmemorykiller/parameters/oom_reaper ]; then
 			echo 1 > /sys/module/lowmemorykiller/parameters/oom_reaper
 		else
@@ -5482,12 +5457,12 @@ case "$target" in
 	if [ -f /sys/devices/soc0/hw_platform ]; then
 		hw_platform=`cat /sys/devices/soc0/hw_platform`
 	else
-        	hw_platform=`cat /sys/devices/system/soc/soc0/hw_platform`
+                hw_platform=`cat /sys/devices/system/soc/soc0/hw_platform`
 	fi
 
 	if [ -f /sys/devices/soc0/platform_subtype_id ]; then
-	   	platform_subtype_id=`cat /sys/devices/soc0/platform_subtype_id`
-   	fi
+                platform_subtype_id=`cat /sys/devices/soc0/platform_subtype_id`
+        fi
 
 	case "$hw_platform" in
 		"MTP" | "Surf" | "RCM" )
@@ -5500,7 +5475,7 @@ case "$target" in
 		;;
 	        "HDK" )
 		if [ -d /sys/kernel/hbtpsensor ] ; then
-                	start_hbtp
+                        start_hbtp
 		fi
 		;;
 	esac
