@@ -52,7 +52,6 @@ on init
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
     start vendor.qseecomd
-    start keymaster-4-0
 
 on early-fs
     start vold
@@ -92,6 +91,9 @@ on post-fs-data
     mkdir /data/vendor/thermal 0771 root system
     mkdir /data/vendor/thermal/config 0771 root system
 
+    # Enable suspend to RAM
+    write /sys/power/mem_sleep "s2idle"
+
 # Display feature sysfs node
     chown system system /sys/class/mi_display/disp-DSI-0/disp_param
     chmod 0664 /sys/class/mi_display/disp-DSI-0/disp_param
@@ -122,8 +124,8 @@ on post-fs-data
     chmod 0775 /data/vendor/touchpad
 
 #display feature for fingerprint
-    chown root graphics /dev/disp_feature
-    chmod 666 /dev/disp_feature
+    chown root graphics /dev/mi_display/disp_feature
+    chmod 0660 /dev/mi_display/disp_feature
 
 #flashlight permission
     chmod 0660 /sys/class/leds/led:torch/brightness
@@ -193,6 +195,20 @@ on boot
 	chown system system /sys/class/touch/touch_dev/palm_sensor
 	chmod 0664 /sys/class/touch/touch_dev/palm_sensor
 
+    # Grant physical access to the Power HAL
+    chown system system /proc/sys/walt/sched_per_task_boost
+    chmod 0664 /proc/sys/walt/sched_per_task_boost
+
+    # Xiaomi touch
+    chown system system /dev/xiaomi-touch
+    chmod 0660 /dev/xiaomi-touch
+    chown system system /sys/class/touch/touch_dev/fod_longpress_gesture_enabled
+    chmod 0660 /sys/class/touch/touch_dev/fod_longpress_gesture_enabled
+
+    # DT2W
+    chown system system /proc/tp_gesture
+    chmod 0644 /proc/tp_gesture
+
 #USB controller configuration
     setprop vendor.usb.rndis.func.name "gsi"
     setprop vendor.usb.rmnet.func.name "gsi"
@@ -204,8 +220,6 @@ on boot
     wait /dev/qg
     start vendor.hvdcp_opti
 
-#Start mi_thermald
-    start mi_thermald
 
 on boot && property:persist.vendor.usb.controller.default=*
     setprop vendor.usb.controller ${persist.vendor.usb.controller.default}
@@ -213,13 +227,15 @@ on boot && property:persist.vendor.usb.controller.default=*
 on property:vendor.usb.controller=*
     setprop sys.usb.controller ${vendor.usb.controller}
 
+# Older userdebug builds could persist this unsupported USB composition.
+on property:ro.build.type=userdebug && property:sys.usb.config=none,adb
+    setprop sys.usb.config adb
+
 on charger
     start vendor.power_off_alarm
     setprop vendor.usb.controller 4e00000.dwc3
     setprop sys.usb.configfs 1
 
-#Start mi_thermald
-    start mi_thermald
 
 #pd-mapper
 service vendor.pd_mapper /vendor/bin/pd-mapper
@@ -233,12 +249,6 @@ service vendor.per_mgr /vendor/bin/pm-service
     user system
     group system
     ioprio rt 4
-
-service mi_thermald /system/vendor/bin/mi_thermald
-    class main
-    user root
-    group system
-    seclabel u:r:mi_thermald:s0
 
 service vendor.per_proxy /vendor/bin/pm-proxy
     class core
@@ -324,10 +334,6 @@ on property:persist.vendor.tcpdump.enable=false
 on property:persist.sys.cota.carrier=OR
    stop vendor.tcpdump
 
-#add for btmac property
-on property:persist.ro.ril.oem.btmac=*
-  setprop ro.ril.oem.btmac ${persist.ro.ril.oem.btmac}
-  
 on property:sys.boot_completed=1
     write /sys/devices/virtual/thermal/thermal_message/sconfig 20
 
