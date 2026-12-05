@@ -77,6 +77,9 @@
 /(vendor|system/vendor)/bin/hw/vendor\.qti\.hardware\.perf-hal-service u:object_r:vendor_hal_perf_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.usb@1\.2-service-qti u:object_r:vendor_hal_usb_qti_exec:s0
 /(vendor|system/vendor)/bin/hw/vendor\.qti\.media\.c2audio@1\.0-service u:object_r:mediacodec_exec:s0
+/data/vendor/dolby(/.*)? u:object_r:vendor_dolby_data_file:s0
+/(vendor|system/vendor)/bin/hw/vendor\.dolby\.media\.c2@1\.0-service u:object_r:mediacodec_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.dolby\.hardware\.dms@2\.0-service u:object_r:hal_dms_default_exec:s0
 /(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hw\.touchfeature@1\.0-service u:object_r:vendor_hal_touchfeature_default_exec:s0
 /(vendor|system/vendor)/bin/qms                        u:object_r:vendor_qms_exec:s0
 /(vendor|system/vendor)/bin/qcc-vendor                 u:object_r:vendor_qccvendor_exec:s0

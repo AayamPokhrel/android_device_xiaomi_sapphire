@@ -12,8 +12,9 @@ vendor.goodix.hardware.biometrics.fingerprint::IGoodixFingerprintDaemonExt      
 vendor.xiaomi.hardware.fingerprintextension::IXiaomiFingerprint               u:object_r:hal_fingerprint_hwservice:s0
 vendor.xiaomi.hardware.fx.tunnel::IMiFxTunnel                                 u:object_r:hal_fingerprint_hwservice:s0
 
-# Audio / Touch
+# Audio / Dolby / Touch
 vendor.qti.hardware.ListenSoundModel::IListenSoundModel                        u:object_r:hal_audio_hwservice:s0
 vendor.qti.hardware.pal::IPAL                                                  u:object_r:hal_audio_hwservice:s0
 vendor.qti.hardware.AGMIPC::IAGM                                               u:object_r:vendor_agm_hwservice:s0
+vendor.dolby.hardware.dms::IDms                                                u:object_r:hal_dms_hwservice:s0
 vendor.xiaomi.hw.touchfeature::ITouchFeature                                   u:object_r:vendor_hal_touchfeature_hwservice:s0
