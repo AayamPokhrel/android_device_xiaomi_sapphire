@@ -49,18 +49,9 @@ case "$baseband" in
 
     start vendor.qcrild
 
-    case "$baseband" in
-        "svlte2a" | "csfb")
-          start qmiproxy
-        ;;
-        "sglte" | "sglte2" )
-          if [ "x$sgltecsfb" != "xtrue" ]; then
-              start qmiproxy
-          else
-              setprop persist.vendor.radio.voice.modem.index 0
-          fi
-        ;;
-    esac
+    if { [ "$baseband" = "sglte" ] || [ "$baseband" = "sglte2" ]; } && [ "$sgltecsfb" = "true" ]; then
+        setprop persist.vendor.radio.voice.modem.index 0
+    fi
 
     multisim=`getprop persist.radio.multisim.config`
 

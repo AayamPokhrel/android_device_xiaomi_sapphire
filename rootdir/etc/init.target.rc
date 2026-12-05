@@ -256,11 +256,6 @@ service vendor.per_proxy /vendor/bin/pm-proxy
     group system
     disabled
 
-service vendor.mdm_helper /vendor/bin/mdm_helper
-    class core
-    group system wakelock
-    disabled
-
 service vendor.hvdcp_opti /system/vendor/bin/hvdcp_opti
     class main
     user root
