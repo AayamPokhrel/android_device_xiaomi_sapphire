@@ -101,14 +101,19 @@ class XiaomiSm6225UdfpsHandler : public UdfpsHandler {
         mDevice = device;
 
         // Open device nodes
-        touch_fd_ = android::base::unique_fd(open(TOUCH_DEV_PATH, O_RDWR));
+        touch_fd_ = android::base::unique_fd(open(TOUCH_DEV_PATH, O_RDWR | O_CLOEXEC));
         if (touch_fd_.get() < 0) {
             LOG(ERROR) << "Failed to open touch device: " << strerror(errno);
         }
 
-        disp_fd_ = android::base::unique_fd(open(DISP_FEATURE_PATH, O_RDWR));
+        disp_fd_ = android::base::unique_fd(open(DISP_FEATURE_PATH, O_RDWR | O_CLOEXEC));
         if (disp_fd_.get() < 0) {
             LOG(ERROR) << "Failed to open display device: " << strerror(errno);
+        }
+
+        brightness_fd_ = android::base::unique_fd(open(BRIGHTNESS_PATH, O_RDONLY | O_CLOEXEC));
+        if (brightness_fd_.get() < 0) {
+            LOG(WARNING) << "Failed to open brightness node: " << strerror(errno);
         }
 
         // Determine fingerprint vendor
@@ -128,7 +133,7 @@ class XiaomiSm6225UdfpsHandler : public UdfpsHandler {
     }
 
     void onFingerDown(uint32_t /*x*/, uint32_t /*y*/, float /*minor*/, float /*major*/) {
-        LOG(INFO) << __func__;
+        LOG(DEBUG) << __func__;
 
         mFbDownTimeMs.store(std::chrono::duration_cast<std::chrono::milliseconds>(
             std::chrono::steady_clock::now().time_since_epoch()).count());
@@ -145,7 +150,7 @@ class XiaomiSm6225UdfpsHandler : public UdfpsHandler {
     }
 
     void onFingerUp() {
-        LOG(INFO) << __func__;
+        LOG(DEBUG) << __func__;
 
         uint64_t now = std::chrono::duration_cast<std::chrono::milliseconds>(
             std::chrono::steady_clock::now().time_since_epoch()).count();
@@ -160,7 +165,7 @@ class XiaomiSm6225UdfpsHandler : public UdfpsHandler {
     }
 
     void onAcquired(int32_t result, int32_t vendorCode) {
-        LOG(INFO) << __func__ << " result: " << result << " vendorCode: " << vendorCode;
+        LOG(DEBUG) << __func__ << " result: " << result << " vendorCode: " << vendorCode;
 
         if (static_cast<AcquiredInfo>(result) == AcquiredInfo::GOOD) {
             // Disable HBM on successful acquisition
@@ -219,6 +224,7 @@ class XiaomiSm6225UdfpsHandler : public UdfpsHandler {
     fingerprint_device_t* mDevice;
     android::base::unique_fd touch_fd_;
     android::base::unique_fd disp_fd_;
+    android::base::unique_fd brightness_fd_;
     std::atomic<bool> enrolling{false};
     std::atomic<bool> isRunning{true};
     bool isFpcFod;
@@ -236,11 +242,12 @@ class XiaomiSm6225UdfpsHandler : public UdfpsHandler {
     std::thread screenThread_;
 
     int getBrightness() {
-        int fd = open(BRIGHTNESS_PATH, O_RDONLY);
-        if (fd < 0) return -1;
+        if (brightness_fd_.get() < 0) {
+            brightness_fd_.reset(open(BRIGHTNESS_PATH, O_RDONLY | O_CLOEXEC));
+            if (brightness_fd_.get() < 0) return -1;
+        }
         char buf[12];
-        ssize_t len = read(fd, buf, sizeof(buf) - 1);
-        close(fd);
+        ssize_t len = TEMP_FAILURE_RETRY(pread(brightness_fd_.get(), buf, sizeof(buf) - 1, 0));
         if (len <= 0) return -1;
         buf[len] = '\0';
         return atoi(buf);
@@ -253,12 +260,9 @@ class XiaomiSm6225UdfpsHandler : public UdfpsHandler {
             if (brightness != -1) {
                 int currentState = (brightness == 0) ? 0 : 1;
 
-                // Leemos el estado del interruptor de Android
-                bool isScreenOffEnabled = android::base::GetBoolProperty("persist.vendor.sys.fp.screen_off", true);
-
                 if (currentState != lastState) {
-                    // Si el interruptor esta apagado, el centinela NO enciende el tactil
-                    if (currentState == 0 && isFpcFod && isScreenOffEnabled) {
+                    if (currentState == 0 && isFpcFod &&
+                        android::base::GetBoolProperty("persist.vendor.sys.fp.screen_off", true)) {
                         setFodStatus(FOD_STATUS_ON);
                     } else if (currentState == 1 && isFpcFod) {
                         if (!enrolling.load()) {
@@ -349,10 +353,10 @@ class XiaomiSm6225UdfpsHandler : public UdfpsHandler {
             }
 
             // SEGURIDAD: Solo manda el toque si Screen-Off esta activado o la pantalla encendida
-            bool isScreenOffEnabled = android::base::GetBoolProperty("persist.vendor.sys.fp.screen_off", true);
             bool screenOff = (getBrightness() == 0);
-            if (!isScreenOffEnabled && screenOff) {
-                LOG(INFO) << "UDFPS: Toque ignorado. Screen-Off desactivado.";
+            if (screenOff &&
+                !android::base::GetBoolProperty("persist.vendor.sys.fp.screen_off", true)) {
+                LOG(DEBUG) << "UDFPS: Toque ignorado. Screen-Off desactivado.";
                 continue;
             }
 
