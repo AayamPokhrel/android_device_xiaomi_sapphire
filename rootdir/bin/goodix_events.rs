@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
+//! Removes the input event node for the `uinput-goodix` device when present.
+
 use std::fs;
 use std::io::{self, ErrorKind};
 use std::path::Path;
