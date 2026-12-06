@@ -81,6 +81,9 @@ function configure_zram_parameters() {
 
         mkswap /dev/block/zram0
         swapon /dev/block/zram0 -p 32758
+        if [ -f /sys/block/zram0/queue/iostats ]; then
+            echo 0 > /sys/block/zram0/queue/iostats
+        fi
     fi
 }
 
@@ -140,7 +143,10 @@ function configure_memory_parameters() {
     fi
 
     if [ -f /proc/sys/vm/watermark_scale_factor ]; then
-        echo 30 > /proc/sys/vm/watermark_scale_factor
+        echo 40 > /proc/sys/vm/watermark_scale_factor
+    fi
+    if [ -f /proc/sys/vm/vfs_cache_pressure ]; then
+        echo 60 > /proc/sys/vm/vfs_cache_pressure
     fi
 
     # Disable wsf for all targets beacause we are using efk.
@@ -223,11 +229,11 @@ echo $sched_rt_runtime_us > /proc/sys/kernel/sched_rt_runtime_us
 # Disable Core control on silver
 echo 0 > /sys/devices/system/cpu/cpu0/core_ctl/enable
 # Core control parameters for gold
-echo 2 > /sys/devices/system/cpu/cpu4/core_ctl/min_cpus
-echo 40 > /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres
-echo 20 > /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres
-echo 250 > /sys/devices/system/cpu/cpu4/core_ctl/offline_delay_ms
-echo 3 > /sys/devices/system/cpu/cpu4/core_ctl/task_thres
+echo 4 > /sys/devices/system/cpu/cpu4/core_ctl/min_cpus
+echo 30 > /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres
+echo 15 > /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres
+echo 1000 > /sys/devices/system/cpu/cpu4/core_ctl/offline_delay_ms
+echo 2 > /sys/devices/system/cpu/cpu4/core_ctl/task_thres
 
 # Controls how many more tasks should be eligible to run on gold CPUs
 # w.r.t number of gold CPUs available to trigger assist (max number of
@@ -240,10 +246,10 @@ echo 3 > /sys/devices/system/cpu/cpu4/core_ctl/task_thres
 #echo 1 > /sys/devices/system/cpu/cpu7/core_ctl/nr_prev_assist_thresh
 
 # Setting b.L scheduler parameters
-echo 45 > /proc/sys/walt/sched_downmigrate
-echo 60 > /proc/sys/walt/sched_upmigrate
-echo 90 > /proc/sys/walt/sched_group_upmigrate
-echo 75 > /proc/sys/walt/sched_group_downmigrate
+echo 35 > /proc/sys/walt/sched_downmigrate
+echo 50 > /proc/sys/walt/sched_upmigrate
+echo 80 > /proc/sys/walt/sched_group_upmigrate
+echo 60 > /proc/sys/walt/sched_group_downmigrate
 echo 1 > /proc/sys/walt/sched_walt_rotate_big_tasks
 echo 400000000 > /proc/sys/walt/sched_coloc_downmigrate_ns
 echo 39000000 39000000 39000000 39000000 39000000 39000000 39000000 39000000 > /proc/sys/walt/sched_coloc_busy_hyst_cpu_ns
@@ -285,7 +291,7 @@ echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
 
 # configure governor settings for silver cluster
 echo "walt" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-echo 3000 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
+echo 5000 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
 echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us
 echo 1804800 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
 echo 940800 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
@@ -294,14 +300,14 @@ echo 1190400 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
 
 # configure input boost settings
 echo 1516800 0 0 0 1766400 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
-echo 150 > /proc/sys/walt/input_boost/input_boost_ms
+echo 180 > /proc/sys/walt/input_boost/input_boost_ms
 
 echo 1804800 0 0 0 2400000 0 0 0 > /proc/sys/walt/input_boost/powerkey_input_boost_freq
-echo 400 > /proc/sys/walt/input_boost/powerkey_input_boost_ms
+echo 500 > /proc/sys/walt/input_boost/powerkey_input_boost_ms
 
 # configure governor settings for gold cluster
 echo "walt" > /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
-echo 3000 > /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us
+echo 8000 > /sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us
 echo 0 > /sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us
 echo 2208000 > /sys/devices/system/cpu/cpufreq/policy4/walt/hispeed_freq
 echo 1056000 > /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
@@ -312,7 +318,7 @@ echo 1766400 > /sys/devices/system/cpu/cpufreq/policy4/walt/rtg_boost_freq
 echo 0-2 > /dev/cpuset/background/cpus
 echo 0-3 > /dev/cpuset/system-background/cpus
 echo 4-7 > /dev/cpuset/foreground/boost/cpus
-echo 0-2,4-7 > /dev/cpuset/foreground/cpus
+echo 0-7 > /dev/cpuset/foreground/cpus
 echo 0-7 > /dev/cpuset/top-app/cpus
 
 # configure bus-dcvs
@@ -339,8 +345,11 @@ done
 
 # Configure Adreno KGSL responsiveness
 if [ -d /sys/class/kgsl/kgsl-3d0 ]; then
-	echo 120 > /sys/class/kgsl/kgsl-3d0/idle_timer
+	echo 200 > /sys/class/kgsl/kgsl-3d0/idle_timer
 	echo 0 > /sys/class/kgsl/kgsl-3d0/bus_split
+	if [ -f /sys/class/kgsl/kgsl-3d0/adrenoboost ]; then
+		echo 1 > /sys/class/kgsl/kgsl-3d0/adrenoboost
+	fi
 fi
 
 echo s2idle > /sys/power/mem_sleep

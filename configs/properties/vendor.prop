@@ -295,6 +295,7 @@ ro.vendor.perf-hal.ver=2.3
 ro.vendor.qspm.enable=true
 vendor.pasr.activemode.enabled=false
 vendor.perf.framepacing.enable=1
+vendor.post_boot.custom=true
 vendor.power.pasr.enabled=false
 
 # QCOM
